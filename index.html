@@ -5,580 +5,893 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101d35">
-<title>TTC PC OPTIMIZER | Bứt phá hiệu suất</title>
-<meta name="description" content="TTC PC OPTIMIZER - Tối ưu Windows, giải phóng tài nguyên và nâng tầm trải nghiệm chơi game.">
+<title>TTC PC OPTIMIZER – Bứt phá hiệu suất</title>
+<meta name="description" content="TTC PC OPTIMIZER – Giải phóng tài nguyên, tối ưu FPS và nâng tầm trải nghiệm chơi game trên Windows.">
 <link rel="icon" href="./favicon.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --bg:#101d35;
-  --panel:#172b49;
-  --panel2:#1c3659;
-  --blue:#087dff;
-  --cyan:#00d9ff;
-  --purple:#a52cff;
-  --white:#f7fbff;
-  --muted:#c1d1e7;
+  --bg2:#152744;
+  --panel:#1b3152;
+  --blue:#36a9ff;
+  --cyan:#4ce5ff;
+  --purple:#9475ff;
+  --white:#f5f9ff;
+  --muted:#b8c9df;
+  --line:rgba(130,190,255,.2);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+html{scroll-behavior:smooth}
 body{
-  background:var(--bg);
+  font-family:'Be Vietnam Pro',sans-serif;
+  background:#101d35;
   color:var(--white);
-  font-family:"Be Vietnam Pro",Arial,sans-serif;
   overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit}
-img{display:block;max-width:100%}
+.container{width:min(1200px,92%);margin:auto}
 
 /* HEADER */
-.site-header{
+header{
   height:82px;
-  position:absolute;
-  z-index:20;
-  top:0;left:0;width:100%;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 clamp(20px,4vw,65px);
-  background:linear-gradient(180deg,rgba(13,27,49,.94),rgba(13,27,49,.45));
-  border-bottom:1px solid #70baff35;
-  backdrop-filter:blur(12px);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(13,27,49,.91);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
 }
-.brand{
-  display:flex;align-items:center;gap:12px;
-  white-space:nowrap;font-weight:900;font-style:italic;
-  font-size:clamp(18px,2vw,28px);letter-spacing:-1px
+.nav{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
 }
-.brand-mark{
-  width:49px;height:45px;display:grid;place-items:center;
-  color:#00e5ff;font-size:17px;font-weight:900;
-  border:2px solid #00d9ff;
-  clip-path:polygon(0 22%,100% 0,100% 100%,0 100%);
-  text-shadow:0 0 14px #00bfff;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
 }
-.brand-name em{color:#00d9ff;font-style:italic}
-.main-nav{display:flex;align-items:center;gap:clamp(15px,2.3vw,36px);height:100%}
-.main-nav a{
-  height:100%;display:flex;align-items:center;
-  font-size:13px;font-weight:800;color:#edf6ff;
-  position:relative;transition:.25s
+.logo-mark{
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#37caff,#675cff);
+  color:white;
+  font-size:20px;
+  font-weight:900;
+  box-shadow:0 0 22px #36a9ff55;
 }
-.main-nav a:hover,.main-nav a.active{color:#00e5ff}
-.main-nav a.active:after{
-  content:"";position:absolute;bottom:10px;left:0;right:0;
-  height:3px;background:#00dfff;box-shadow:0 0 14px #00cfff
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#91caff}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{
+  color:#d5e3f4;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
 }
-.header-actions{display:flex;align-items:center;gap:12px}
+.nav-links a:hover{color:var(--cyan)}
+.nav-right{display:flex;align-items:center;gap:14px}
 .language{
-  height:42px;padding:0 14px;background:#203a5e;
-  border:1px solid #8b71ff;color:white;font-weight:700;
-  display:flex;align-items:center
+  background:#1a3152;
+  color:white;
+  border:1px solid #45678f;
+  padding:11px 12px;
+  outline:none;
+  cursor:pointer;
+  border-radius:0;
 }
-.nav-download{
-  height:46px;padding:0 22px;display:flex;align-items:center;
-  background:linear-gradient(100deg,#00aaff,#0755ed);
-  border:1px solid #72edff;color:white;font-weight:900;
-  box-shadow:0 0 16px #008fff75;transition:.25s
-}
-.nav-download:hover{filter:brightness(1.2);transform:translateY(-2px)}
-.menu-toggle{
-  display:none;width:42px;height:40px;
-  border:1px solid #168cff;background:#183354;color:white;font-size:23px
+.language option{background:#14243d;color:white}
+.menu-btn{
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid #45678f;
+  padding:10px 14px;
+  cursor:pointer;
 }
 
-/* HERO */
+/* HERO BACKGROUND */
 .hero{
-  min-height:780px;max-width:1800px;margin:auto;
-  position:relative;isolation:isolate;
-  display:flex;align-items:center;
-  padding:140px clamp(25px,5vw,82px) 165px;
-  background:
-    radial-gradient(ellipse at 78% 35%,#2878c966,transparent 48%),
-    linear-gradient(115deg,#172d4c,#203d63 52%,#142744);
-  overflow:hidden
+  min-height:690px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:#101d35;
 }
-.hero:before{
-  content:"";position:absolute;inset:0;z-index:-2;
-  background:
-    linear-gradient(90deg,#142743 0%,rgba(20,39,67,.96) 31%,rgba(20,39,67,.55) 52%,rgba(20,39,67,.08) 78%),
-    url("./assets/ttc-gaming-hero.png") right center/auto 100% no-repeat;
+.hero-bg{
+  position:absolute;
+  z-index:-3;
+  inset:0;
+  background-image:
+    url('./assets/ttc-gaming-hero.png'),
+    url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2200&q=85');
+  background-size:cover;
+  background-position:center;
+  opacity:.85;
+  transform:scale(1.015);
 }
-.hero:after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  inset:0;
   background:
-    linear-gradient(0deg,#142743 0%,transparent 15%,transparent 90%,#132641aa),
-    radial-gradient(ellipse at 80% 50%,#00bfff26,transparent 45%)
+    linear-gradient(90deg,
+      rgba(10,24,46,.97) 0%,
+      rgba(10,24,46,.91) 34%,
+      rgba(10,24,46,.62) 58%,
+      rgba(10,24,46,.25) 100%),
+    linear-gradient(0deg,#101d35 0%,transparent 35%,rgba(13,29,52,.15) 100%);
 }
-.hero-content{width:min(58%,780px);position:relative;z-index:3}
+.hero::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:600px;height:600px;
+  right:-150px;top:30px;
+  background:radial-gradient(circle,rgba(43,163,255,.22),rgba(105,77,255,.1) 45%,transparent 70%);
+  pointer-events:none;
+}
+.hero-content{
+  width:min(1200px,92%);
+  margin:auto;
+  padding:95px 0 105px;
+  position:relative;
+}
+.hero-copy{max-width:690px}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:10px;
-  padding:8px 13px;margin-bottom:22px;
-  border:1px solid #80dfff77;background:#0b75b633;
-  color:#a9f3ff;font-size:12px;font-weight:900;letter-spacing:2px
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(81,206,255,.5);
+  background:rgba(27,103,157,.2);
+  color:#8ce8ff;
+  padding:10px 15px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:27px;
 }
-.eyebrow:before{
-  content:"";width:8px;height:8px;background:#00eaff;
-  box-shadow:0 0 12px #00eaff
+.eyebrow span{
+  width:7px;height:7px;
+  background:#51e4ff;
+  box-shadow:0 0 12px #51e4ff;
 }
 .hero h1{
-  font-family:"Barlow Condensed",sans-serif;
-  font-size:clamp(49px,5.7vw,91px);
-  font-weight:900;line-height:.98;letter-spacing:-1.5px;
-  font-style:italic;text-transform:uppercase;margin-bottom:26px;
-  text-shadow:0 4px 10px #06172b77
+  font-size:clamp(37px,5.5vw,68px);
+  line-height:1.17;
+  font-weight:900;
+  letter-spacing:-2px;
+  text-transform:uppercase;
+  margin-bottom:23px;
+  text-shadow:0 5px 28px #0008;
 }
-.hero h1 .line-one{
-  display:block;color:white;
-  -webkit-text-stroke:1px #9ceaff;
-  text-shadow:0 2px 0 #174b9c,0 0 18px #35baff88
+.hero h1 .highlight{
+  display:block;
+  background:linear-gradient(90deg,#55dfff,#74aaff 50%,#b59bff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero h1 .line-two{
-  display:block;margin-top:8px;
-  color:#dcecff;-webkit-text-stroke:1px #fff;
-  text-shadow:0 3px 0 #253a5b,0 0 14px #fff5
+.hero-desc{
+  max-width:620px;
+  color:#d0dced;
+  font-size:15px;
+  line-height:1.9;
+  margin-bottom:26px;
 }
-.hero-rule{
-  height:4px;width:100%;max-width:700px;margin:-8px 0 23px;
-  background:linear-gradient(90deg,transparent,#008dff 8%,#00eaff 48%,white 52%,#8b53ff);
-  box-shadow:0 0 15px #008fff
+.hero-desc strong{color:white}
+.benefits{list-style:none;display:grid;gap:13px;margin-bottom:34px}
+.benefits li{
+  color:#e0eaf7;
+  font-size:14px;
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
 }
-.hero-description{
-  font-size:clamp(15px,1.25vw,19px);font-weight:600;
-  line-height:1.8;color:#f0f6ff;max-width:660px;margin-bottom:22px
+.check{
+  color:#59e4ff;
+  font-weight:900;
+  font-size:18px;
+  line-height:1.2;
 }
-.hero-description strong{color:#6ef0ff}
-.hero-benefits{display:grid;gap:12px;margin-bottom:30px}
-.hero-benefits li{
-  list-style:none;display:flex;align-items:center;gap:12px;
-  color:#f5f9ff;font-size:clamp(13px,1vw,16px)
-}
-.check-icon{
-  width:25px;height:25px;flex:0 0 25px;
-  border:2px solid #00dfff;display:grid;place-items:center;
-  color:#00eaff;font-size:16px;box-shadow:0 0 10px #00aaff
-}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px}
 .btn{
-  min-height:62px;padding:0 27px;display:inline-flex;
-  align-items:center;justify-content:center;gap:12px;
-  font-size:clamp(12px,1.05vw,16px);font-weight:900;
-  border:2px solid #00dfff;border-radius:0;
-  clip-path:polygon(4% 0,96% 0,100% 50%,96% 100%,4% 100%,0 50%);
-  transition:.25s;white-space:nowrap
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:11px;
+  min-height:53px;
+  padding:0 25px;
+  border:1px solid transparent;
+  border-radius:0;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.7px;
+  transition:.25s;
+  cursor:pointer;
 }
 .btn-primary{
-  min-width:280px;background:linear-gradient(105deg,#00bfff,#0755ef 65%,#3947d9);
-  box-shadow:0 0 15px #00bfff88,0 0 28px #087dff55
+  background:linear-gradient(100deg,#20aaff,#456cff);
+  color:white;
+  box-shadow:0 8px 28px #168cff45;
 }
-.btn-secondary{
-  min-width:260px;background:#17375ccc;
-  border-color:#64cfff;box-shadow:inset 0 0 15px #007dff44
+.btn-primary:hover{filter:brightness(1.17);transform:translateY(-3px)}
+.btn-outline{
+  color:#e8f5ff;
+  border-color:#7aa5d5;
+  background:rgba(16,40,69,.48);
 }
-.btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
-.btn-symbol{font-size:24px}
-.hero-note{margin-top:20px;color:#d8eaff;font-size:13px;display:flex;align-items:center;gap:9px}
+.btn-outline:hover{background:#284a70;transform:translateY(-3px)}
+.hero-note{
+  margin-top:26px;
+  color:#b3c6dc;
+  font-size:11px;
+  letter-spacing:.5px;
+}
+.hero-note span{color:#54dfff;margin:0 8px}
+
+/* LIGHTING */
+.hero-light{
+  position:absolute;
+  pointer-events:none;
+  right:7%;
+  bottom:0;
+  width:400px;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#4bdcff,transparent);
+  box-shadow:0 0 35px 8px #31aaff55;
+}
+
+/* GAME TICKER */
+.ticker{
+  overflow:hidden;
+  background:#172b48;
+  border-top:1px solid #42658a;
+  border-bottom:1px solid #42658a;
+  padding:17px 0;
+}
+.ticker-track{
+  display:flex;
+  width:max-content;
+  animation:marquee 34s linear infinite;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;gap:42px;padding-right:42px}
+.ticker span{
+  color:#aebed0;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  white-space:nowrap;
+  text-shadow:0 0 10px #b9d6ff25;
+}
+.ticker i{width:5px;height:5px;background:#52dfff;display:block}
+@keyframes marquee{to{transform:translateX(-50%)}}
 
 /* EMULATORS */
-.emulator-dock{
-  position:absolute;z-index:5;left:4%;right:4%;bottom:20px;
-  min-height:100px;display:grid;grid-template-columns:repeat(6,1fr);
-  align-items:center;
-  background:linear-gradient(90deg,#132a49ed,#1c3b61ed);
-  border:1px solid #57caff;
-  box-shadow:0 0 22px #087dff55,inset 0 0 20px #387ecb25
+.emulators{padding:45px 0;background:#142640}
+.section-kicker{
+  color:#55d8ff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:3px;
+  text-align:center;
+  margin-bottom:12px;
+}
+.section-title{
+  text-align:center;
+  font-size:clamp(25px,3.5vw,38px);
+  font-weight:900;
+  margin-bottom:30px;
+}
+.emulator-list{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
 }
 .emulator{
-  min-height:70px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:5px;
-  border-right:1px solid #91c9ff55;font-size:13px;font-weight:800
+  min-height:90px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#203b60,#172b48);
+  color:#e8f3ff;
+  font-size:12px;
+  font-weight:800;
+  text-align:center;
+  transition:.25s;
 }
-.emulator:last-child{border-right:0}
-.emu-logo-img{height:52px;width:120px;object-fit:contain;mix-blend-mode:screen}
+.emulator:hover{
+  border-color:#4bcfff;
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #0003;
+}
+.emulator-icon{font-size:24px;color:#69dfff}
 
-/* TICKER */
-.ticker{
-  overflow:hidden;padding:15px 0;
-  background:linear-gradient(90deg,#1b2d48,#263d5d,#1b2d48);
-  border-top:1px solid #75cfff66;border-bottom:1px solid #75cfff66
+/* FEATURES */
+section.content-section{padding:90px 0}
+.features{background:#101d35}
+.section-desc{
+  text-align:center;
+  max-width:680px;
+  margin:-13px auto 38px;
+  color:#afc1d8;
+  font-size:14px;
+  line-height:1.8;
 }
-.ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-group{display:flex;align-items:center;gap:36px;padding-right:36px}
-.ticker-item{
-  white-space:nowrap;color:#d2dbe7;
-  font-family:"Barlow Condensed",sans-serif;font-size:18px;
-  font-weight:800;letter-spacing:2px;text-shadow:0 0 10px #c3d8f755
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
-.ticker-item:before{content:"✦";color:#66dfff;margin-right:12px}
+.feature-card{
+  position:relative;
+  overflow:hidden;
+  min-height:220px;
+  padding:29px;
+  background:linear-gradient(145deg,#1d3658,#172b48);
+  border:1px solid var(--line);
+  transition:.25s;
+}
+.feature-card::after{
+  content:"";
+  position:absolute;
+  right:-55px;top:-65px;
+  width:150px;height:150px;
+  background:radial-gradient(circle,#39bfff25,transparent 70%);
+}
+.feature-card:hover{transform:translateY(-5px);border-color:#47caff}
+.feature-icon{
+  width:48px;height:48px;
+  display:grid;place-items:center;
+  color:#71e2ff;
+  font-size:24px;
+  background:#2c8ed12b;
+  border:1px solid #4cbdff55;
+  margin-bottom:22px;
+}
+.feature-card h3{font-size:17px;margin-bottom:12px}
+.feature-card p{font-size:13px;color:#b4c6dc;line-height:1.8}
 
-/* SECTIONS */
-.section{padding:88px clamp(24px,7vw,112px);max-width:1600px;margin:auto}
-.section-heading{text-align:center;max-width:780px;margin:0 auto 45px}
-.section-heading small{color:#72eaff;font-size:12px;letter-spacing:3px;font-weight:900}
-.section-heading h2{
-  font-family:"Barlow Condensed",sans-serif;font-size:clamp(34px,4vw,54px);
-  font-weight:900;text-transform:uppercase;margin:12px 0;color:white
+/* GUIDE */
+.guide{background:#172b48}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
-.section-heading p{color:#c5d5e9;font-size:15px;line-height:1.8}
-.benefit-grid,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.benefit-card{
-  padding:30px;background:linear-gradient(145deg,#244365,#192f4d);
-  border:1px solid #5a8bb9;transition:.3s
+.step{
+  padding:27px;
+  border:1px solid var(--line);
+  background:#1b3454;
 }
-.benefit-card:hover{border-color:#00dfff;box-shadow:0 0 28px #087dff44;transform:translateY(-5px)}
-.card-icon{
-  width:52px;height:52px;display:grid;place-items:center;
-  color:#70edff;font-size:27px;border:1px solid #54caff;
-  background:#087dff35;margin-bottom:20px
-}
-.benefit-card h3,.step h3{font-size:18px;margin-bottom:12px}
-.benefit-card p,.step p{color:#c3d3e7;font-size:14px;line-height:1.8}
-.step{padding:28px;border-left:3px solid #168cff;background:#1b3555}
 .step-number{
-  font-family:"Barlow Condensed",sans-serif;color:#72eaff;
-  font-size:42px;font-weight:900;margin-bottom:10px
+  color:#58dfff;
+  font-size:30px;
+  font-weight:900;
+  margin-bottom:16px;
 }
+.step h3{font-size:16px;margin-bottom:10px}
+.step p{color:#b8c9dd;font-size:13px;line-height:1.8}
 
 /* GALLERY */
-.gallery-section{
-  max-width:none;
-  background:linear-gradient(180deg,#172b48,#203b5e)
+.gallery{background:#101d35}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
 }
-.gallery-inner{max-width:1600px;margin:auto}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.game-card{
-  height:205px;position:relative;overflow:hidden;
-  border:1px solid #75a7d4;background:#172d49
+.gallery-card{
+  min-height:205px;
+  position:relative;
+  overflow:hidden;
+  background:#1b3454;
+  border:1px solid var(--line);
 }
-.game-card img{
-  width:100%;height:100%;object-fit:cover;
-  transition:transform .5s;filter:saturate(1.15)
+.gallery-card img{
+  width:100%;height:100%;
+  min-height:205px;
+  object-fit:cover;
+  display:block;
+  transition:.4s;
 }
-.emulator-card img{
-  object-fit:contain;padding:18px;
-  background:radial-gradient(circle,#315b83,#172b48 72%);
-  mix-blend-mode:screen
-}
-.game-card:after{
-  content:"";position:absolute;inset:30% 0 0;
-  background:linear-gradient(transparent,#07172bc9)
-}
-.game-card:hover img{transform:scale(1.08)}
-.game-name{
-  position:absolute;z-index:2;left:17px;bottom:15px;
-  font-family:"Barlow Condensed",sans-serif;font-size:22px;
-  font-weight:900;letter-spacing:1px;text-shadow:0 2px 7px black
+.gallery-card:hover img{transform:scale(1.06)}
+.gallery-card span{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:32px 17px 15px;
+  background:linear-gradient(transparent,#071426e8);
+  color:white;
+  font-size:14px;
+  font-weight:900;
 }
 
 /* CTA */
-.cta{
-  margin:30px auto 85px;max-width:86%;padding:58px 24px;
-  text-align:center;border:1px solid #65cfff;
-  background:radial-gradient(ellipse at 50% 0%,#398be855,transparent 65%),linear-gradient(120deg,#244466,#1c3152);
-  box-shadow:0 0 35px #087dff25
+.final-cta{
+  padding:75px 0;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 120%,#2966a0 0%,transparent 65%),
+    linear-gradient(120deg,#142b4b,#1c3156);
+  border-top:1px solid var(--line);
 }
-.cta h2{font-family:"Barlow Condensed",sans-serif;font-size:clamp(30px,4vw,48px);margin-bottom:13px}
-.cta p{color:#d0deef;margin-bottom:25px;line-height:1.7}
+.final-cta h2{font-size:clamp(25px,4vw,40px);margin-bottom:15px}
+.final-cta p{color:#c1d2e6;margin-bottom:26px;font-size:14px}
+
+/* FOOTER */
 footer{
-  border-top:1px solid #ffffff25;padding:30px 7%;
-  display:flex;justify-content:space-between;gap:20px;
-  color:#bdcce0;font-size:13px
+  padding:35px 0;
+  background:#0b1729;
+  border-top:1px solid var(--line);
 }
-footer strong{color:white}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+.footer-copy{color:#8fa5bf;font-size:12px;line-height:1.8}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:#b8c9dd}
+.footer-links a:hover{color:#5ddfff}
 
 /* MOBILE */
-@media(max-width:1100px){
-  .site-header{padding:0 22px}
-  .main-nav{gap:14px}
-  .main-nav a{font-size:11px}
-  .hero{min-height:790px}
-  .hero-content{width:62%}
-  .hero h1{font-size:clamp(46px,6vw,70px)}
-  .btn{min-height:58px}
-  .btn-primary,.btn-secondary{min-width:235px}
+@media(max-width:900px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:82px;left:0;right:0;
+    padding:22px 5%;
+    background:#10213a;
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
+  }
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .emulator-list{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:760px){
-  .site-header{height:72px}
-  .brand{font-size:16px}
-  .brand-mark{width:40px;height:38px}
-  .menu-toggle{display:block}
-  .header-actions{margin-left:auto;margin-right:9px}
-  .language{display:none}
-  .nav-download{height:40px;padding:0 12px;font-size:10px}
-  .main-nav{
-    display:none;position:absolute;top:72px;left:0;right:0;height:auto;
-    padding:12px 20px 20px;background:#142943;
-    border-top:1px solid #4a8fc2;flex-direction:column;align-items:stretch;gap:0
+@media(max-width:650px){
+  header{height:70px}
+  .nav-links{top:70px}
+  .logo{font-size:19px}
+  .logo-mark{width:38px;height:38px}
+  .hero{min-height:670px}
+  .hero-bg{background-position:60% center}
+  .hero::before{
+    background:linear-gradient(90deg,rgba(10,24,46,.95),rgba(10,24,46,.79)),
+    linear-gradient(0deg,#101d35 0%,transparent 55%);
   }
-  .main-nav.open{display:flex}
-  .main-nav a{height:45px;font-size:14px}
-  .main-nav a.active:after{display:none}
-  .hero{min-height:950px;padding:120px 6% 205px;align-items:flex-start}
-  .hero:before{
-    background:
-      linear-gradient(90deg,rgba(20,39,67,.96),rgba(20,39,67,.82) 58%,rgba(20,39,67,.45)),
-      url("./assets/ttc-gaming-hero.png") 70% center/auto 100% no-repeat
-  }
-  .hero-content{width:100%;max-width:650px}
-  .hero h1{font-size:clamp(43px,10vw,65px);line-height:1.02}
-  .hero-description{font-size:14px}
-  .hero-benefits{gap:13px}
-  .hero-benefits li{font-size:12px}
-  .hero-actions{display:grid;grid-template-columns:1fr}
-  .btn{width:100%;min-width:0;min-height:55px}
-  .hero-note{font-size:11px}
-  .emulator-dock{
-    left:4%;right:4%;bottom:16px;min-height:155px;
-    grid-template-columns:repeat(3,1fr);padding:8px 5px
-  }
-  .emulator{min-height:66px;font-size:10px}
-  .emulator:nth-child(3){border-right:0}
-  .emulator:nth-child(4),.emulator:nth-child(5),.emulator:nth-child(6){border-top:1px solid #91c9ff55}
-  .emu-logo-img{height:40px;width:90px}
-  .ticker-item{font-size:15px}
-  .ticker-group{gap:23px;padding-right:23px}
-  .section{padding:65px 6%}
-  .benefit-grid,.steps{grid-template-columns:1fr}
-  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
-  .game-card{height:155px}
-  .game-name{font-size:18px;left:10px;bottom:10px}
-  .cta{margin:15px 5% 60px;padding:42px 18px;max-width:90%}
-  footer{flex-direction:column;text-align:center}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero-content{padding:75px 0}
+  .hero h1{letter-spacing:-1px;font-size:39px}
+  .hero-desc{font-size:13px}
+  .benefits li{font-size:12px;line-height:1.7}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn{width:100%}
+  .feature-grid,.steps,.gallery-grid{grid-template-columns:1fr}
+  section.content-section{padding:65px 0}
+  .emulator-list{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
 
 <body>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="TTC PC OPTIMIZER">
-    <span class="brand-mark">TTC</span>
-    <span class="brand-name">TTC PC <em>OPTIMIZER</em></span>
-  </a>
 
-  <nav class="main-nav" id="mainNav">
-    <a class="active" href="#home">TRANG CHỦ</a>
-    <a href="#features">TÍNH NĂNG</a>
-    <a href="#guide">HƯỚNG DẪN</a>
-    <a href="#games">GAME HỖ TRỢ</a>
-  </nav>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-mark">TTC</div>
+      <div>TTC PC OPTIMIZER<small>GAMING PERFORMANCE</small></div>
+    </a>
 
-  <div class="header-actions">
-    <span class="language">🇻🇳 VI</span>
-    <a class="nav-download" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases">TẢI NGAY</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#" data-i18n="navHome">TRANG CHỦ</a>
+      <a href="#features" data-i18n="navFeatures">TÍNH NĂNG</a>
+      <a href="#guide" data-i18n="navGuide">HƯỚNG DẪN</a>
+      <a href="#gallery" data-i18n="navGallery">HÌNH ẢNH</a>
+      <a href="#download" data-i18n="navDownload">TẢI XUỐNG</a>
+    </nav>
+
+    <div class="nav-right">
+      <select class="language" id="languageSelect" aria-label="Select language">
+        <option value="vi">🇻🇳 VI</option>
+        <option value="en">🇺🇸 EN</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="th">🇹🇭 ไทย</option>
+      </select>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
   </div>
-  <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">TTC PC OPTIMIZER • WINDOWS PERFORMANCE</div>
-    <h1>
-      <span class="line-one">BỨT PHÁ HIỆU SUẤT</span>
-      <span class="line-two">THỐNG TRỊ MỌI CUỘC CHƠI</span>
-    </h1>
-    <div class="hero-rule"></div>
-    <p class="hero-description">
-      Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng <strong>TTC PC OPTIMIZER</strong>.
-    </p>
-    <ul class="hero-benefits">
-      <li><span class="check-icon">✓</span> Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.</li>
-      <li><span class="check-icon">✓</span> Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.</li>
-      <li><span class="check-icon">✓</span> Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.</li>
-    </ul>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases">
-        <span class="btn-symbol">⇩</span> TẢI XUỐNG MIỄN PHÍ
-      </a>
-      <a class="btn btn-secondary" href="#features">
-        KHÁM PHÁ TÍNH NĂNG <span class="btn-symbol">›</span>
-      </a>
-    </div>
-    <div class="hero-note">▣ Dành cho máy tính Windows &nbsp; • &nbsp; Giao diện tiếng Việt</div>
-  </div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-light"></div>
 
-  <div class="emulator-dock">
-    <div class="emulator"><img class="emu-logo-img" src="./assets/ldplayer.png" alt="LDPlayer"><span>LDPLAYER</span></div>
-    <div class="emulator"><img class="emu-logo-img" src="./assets/bluestacks.png" alt="BlueStacks"><span>BLUESTACKS</span></div>
-    <div class="emulator"><img class="emu-logo-img" src="./assets/gameloop.png" alt="GameLoop"><span>GAMELOOP</span></div>
-    <div class="emulator"><img class="emu-logo-img" src="./assets/noxplayer.png" alt="NoxPlayer"><span>NOXPLAYER</span></div>
-    <div class="emulator"><img class="emu-logo-img" src="./assets/mumu.png" alt="MuMu Player"><span>MUMU PLAYER</span></div>
-    <div class="emulator"><img class="emu-logo-img" src="./assets/memu.png" alt="MEmu Play"><span>MEMU PLAY</span></div>
+  <div class="hero-content">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span></span>
+        <span data-i18n="eyebrow">ULTIMATE PC GAMING OPTIMIZATION</span>
+      </div>
+
+      <h1>
+        <span data-i18n="heroTitle1">BỨT PHÁ HIỆU SUẤT</span>
+        <span class="highlight" data-i18n="heroTitle2">THỐNG TRỊ MỌI CUỘC CHƠI</span>
+      </h1>
+
+      <p class="hero-desc" data-i18n="heroDesc">
+        Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng <strong>TTC PC OPTIMIZER</strong>.
+      </p>
+
+      <ul class="benefits">
+        <li><span class="check">✓</span><span data-i18n="benefit1">Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.</span></li>
+        <li><span class="check">✓</span><span data-i18n="benefit2">Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.</span></li>
+        <li><span class="check">✓</span><span data-i18n="benefit3">Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.</span></li>
+      </ul>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener">
+          ⇩ <span data-i18n="downloadBtn">TẢI XUỐNG MIỄN PHÍ</span>
+        </a>
+        <a class="btn btn-outline" href="#features">
+          <span data-i18n="exploreBtn">KHÁM PHÁ TÍNH NĂNG</span> ›
+        </a>
+      </div>
+
+      <div class="hero-note">
+        ▣ <span data-i18n="windowsNote">Dành cho máy tính Windows</span>
+        <span>•</span>
+        <span data-i18n="languageNote">Giao diện tiếng Việt</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="ticker" aria-label="Danh sách game và giả lập">
+<div class="ticker">
   <div class="ticker-track">
     <div class="ticker-group">
-      <span class="ticker-item">PUBG</span>
-      <span class="ticker-item">VALORANT</span>
-      <span class="ticker-item">FREE FIRE</span>
-      <span class="ticker-item">ROBLOX</span>
-      <span class="ticker-item">FORTNITE</span>
-      <span class="ticker-item">CALL OF DUTY</span>
-      <span class="ticker-item">DELTA FORCE</span>
-      <span class="ticker-item">LDPLAYER</span>
-      <span class="ticker-item">BLUESTACKS</span>
-      <span class="ticker-item">GAMELOOP</span>
-      <span class="ticker-item">NOXPLAYER</span>
-      <span class="ticker-item">MUMU PLAYER</span>
-      <span class="ticker-item">MEMU PLAY</span>
+      <span>PUBG</span><i></i><span>VALORANT</span><i></i><span>FREE FIRE</span><i></i>
+      <span>ROBLOX</span><i></i><span>FORTNITE</span><i></i><span>CALL OF DUTY</span><i></i>
+      <span>DELTA FORCE</span><i></i><span>LDPLAYER</span><i></i><span>BLUESTACKS</span><i></i>
+      <span>GAMELOOP</span><i></i><span>NOXPLAYER</span><i></i><span>MUMU PLAYER</span><i></i><span>MEMU PLAY</span>
     </div>
     <div class="ticker-group" aria-hidden="true">
-      <span class="ticker-item">PUBG</span>
-      <span class="ticker-item">VALORANT</span>
-      <span class="ticker-item">FREE FIRE</span>
-      <span class="ticker-item">ROBLOX</span>
-      <span class="ticker-item">FORTNITE</span>
-      <span class="ticker-item">CALL OF DUTY</span>
-      <span class="ticker-item">DELTA FORCE</span>
-      <span class="ticker-item">LDPLAYER</span>
-      <span class="ticker-item">BLUESTACKS</span>
-      <span class="ticker-item">GAMELOOP</span>
-      <span class="ticker-item">NOXPLAYER</span>
-      <span class="ticker-item">MUMU PLAYER</span>
-      <span class="ticker-item">MEMU PLAY</span>
+      <span>PUBG</span><i></i><span>VALORANT</span><i></i><span>FREE FIRE</span><i></i>
+      <span>ROBLOX</span><i></i><span>FORTNITE</span><i></i><span>CALL OF DUTY</span><i></i>
+      <span>DELTA FORCE</span><i></i><span>LDPLAYER</span><i></i><span>BLUESTACKS</span><i></i>
+      <span>GAMELOOP</span><i></i><span>NOXPLAYER</span><i></i><span>MUMU PLAYER</span><i></i><span>MEMU PLAY</span>
     </div>
   </div>
 </div>
 
-<section class="section" id="features">
-  <div class="section-heading">
-    <small>HIỆU SUẤT • ỔN ĐỊNH • TRẢI NGHIỆM</small>
-    <h2>TỐI ƯU PC TOÀN DIỆN</h2>
-    <p>Tập trung vào những yếu tố quan trọng giúp Windows vận hành gọn gàng hơn và hỗ trợ trải nghiệm chơi game ổn định.</p>
-  </div>
-
-  <div class="benefit-grid">
-    <article class="benefit-card">
-      <div class="card-icon">⚡</div>
-      <h3>Tối ưu hiệu suất</h3>
-      <p>Hỗ trợ quản lý tài nguyên và giảm các tác vụ nền không cần thiết trong quá trình sử dụng.</p>
-    </article>
-    <article class="benefit-card">
-      <div class="card-icon">🎮</div>
-      <h3>Trải nghiệm gaming</h3>
-      <p>Hướng đến trải nghiệm chơi game ổn định hơn, hạn chế gánh nặng không cần thiết cho hệ thống.</p>
-    </article>
-    <article class="benefit-card">
-      <div class="card-icon">🛡</div>
-      <h3>Kiểm soát hệ thống</h3>
-      <p>Ưu tiên thao tác rõ ràng, minh bạch và giúp người dùng chủ động với các lựa chọn tối ưu.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="guide">
-  <div class="section-heading">
-    <small>BẮT ĐẦU TRONG VÀI BƯỚC</small>
-    <h2>SỬ DỤNG THẬT ĐƠN GIẢN</h2>
-    <p>Quy trình tiếp cận dễ hiểu, phù hợp cả với người mới sử dụng máy tính.</p>
-  </div>
-
-  <div class="steps">
-    <article class="step">
-      <div class="step-number">01</div>
-      <h3>Tải phần mềm</h3>
-      <p>Truy cập trang phát hành chính thức và tải phiên bản TTC PC OPTIMIZER phù hợp.</p>
-    </article>
-    <article class="step">
-      <div class="step-number">02</div>
-      <h3>Mở ứng dụng</h3>
-      <p>Khởi chạy phần mềm trên máy tính Windows và xem các tùy chọn được cung cấp.</p>
-    </article>
-    <article class="step">
-      <div class="step-number">03</div>
-      <h3>Chọn chế độ phù hợp</h3>
-      <p>Đọc mô tả từng chức năng, lựa chọn thiết lập phù hợp với nhu cầu sử dụng.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section gallery-section" id="games">
-  <div class="gallery-inner">
-    <div class="section-heading">
-      <small>PC GAMING ECOSYSTEM</small>
-      <h2>GAME & GIẢ LẬP PHỔ BIẾN</h2>
-      <p>TTC PC OPTIMIZER hướng đến người dùng PC với nhiều nhu cầu làm việc, giải trí và chơi game.</p>
+<section class="emulators">
+  <div class="container">
+    <div class="section-kicker" data-i18n="emulatorKicker">HỖ TRỢ GIẢ LẬP</div>
+    <h2 class="section-title" data-i18n="emulatorTitle">TỐI ƯU TRẢI NGHIỆM CHƠI GAME</h2>
+    <div class="emulator-list">
+      <div class="emulator"><span class="emulator-icon">◈</span>LDPLAYER</div>
+      <div class="emulator"><span class="emulator-icon">▣</span>BLUESTACKS</div>
+      <div class="emulator"><span class="emulator-icon">◉</span>GAMELOOP</div>
+      <div class="emulator"><span class="emulator-icon">◇</span>NOXPLAYER</div>
+      <div class="emulator"><span class="emulator-icon">✦</span>MUMU PLAYER</div>
+      <div class="emulator"><span class="emulator-icon">▧</span>MEMU PLAY</div>
     </div>
+  </div>
+</section>
 
+<section class="content-section features" id="features">
+  <div class="container">
+    <div class="section-kicker" data-i18n="featureKicker">SỨC MẠNH TTC</div>
+    <h2 class="section-title" data-i18n="featureTitle">TÍNH NĂNG NỔI BẬT</h2>
+    <p class="section-desc" data-i18n="featureDesc">Các công cụ hỗ trợ tối ưu Windows, giúp bạn quản lý tài nguyên và cải thiện trải nghiệm sử dụng PC.</p>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 data-i18n="feature1Title">Tối ưu hiệu suất</h3>
+        <p data-i18n="feature1Desc">Hỗ trợ quản lý tài nguyên hệ thống, giảm các tác vụ không cần thiết khi chơi game.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">◎</div>
+        <h3 data-i18n="feature2Title">Hỗ trợ tối ưu FPS</h3>
+        <p data-i18n="feature2Desc">Hướng đến trải nghiệm chơi game ổn định hơn, hạn chế tình trạng giật lag do tác vụ nền.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">⌁</div>
+        <h3 data-i18n="feature3Title">Hỗ trợ kết nối mạng</h3>
+        <p data-i18n="feature3Desc">Hỗ trợ điều chỉnh một số thiết lập mạng phù hợp để hướng đến kết nối ổn định.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">▤</div>
+        <h3 data-i18n="feature4Title">Quản lý hệ thống</h3>
+        <p data-i18n="feature4Desc">Theo dõi thông tin máy tính và các thành phần hệ thống quan trọng.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3 data-i18n="feature5Title">Giao diện hiện đại</h3>
+        <p data-i18n="feature5Desc">Thiết kế trực quan, dễ sử dụng và phù hợp với người dùng Windows.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">♧</div>
+        <h3 data-i18n="feature6Title">Hỗ trợ nhiều cấu hình</h3>
+        <p data-i18n="feature6Desc">Hướng đến khả năng sử dụng trên nhiều cấu hình PC Windows khác nhau.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section guide" id="guide">
+  <div class="container">
+    <div class="section-kicker" data-i18n="guideKicker">BẮT ĐẦU NGAY</div>
+    <h2 class="section-title" data-i18n="guideTitle">HƯỚNG DẪN SỬ DỤNG</h2>
+    <div class="steps">
+      <article class="step">
+        <div class="step-number">01</div>
+        <h3 data-i18n="step1Title">Tải phần mềm</h3>
+        <p data-i18n="step1Desc">Truy cập trang tải xuống chính thức và tải phiên bản TTC PC OPTIMIZER mới nhất.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">02</div>
+        <h3 data-i18n="step2Title">Cài đặt và khởi chạy</h3>
+        <p data-i18n="step2Desc">Cài đặt phần mềm trên máy tính Windows và mở ứng dụng để bắt đầu.</p>
+      </article>
+      <article class="step">
+        <div class="step-number">03</div>
+        <h3 data-i18n="step3Title">Trải nghiệm tối ưu</h3>
+        <p data-i18n="step3Desc">Chọn các tính năng phù hợp với nhu cầu và cấu hình máy tính của bạn.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="content-section gallery" id="gallery">
+  <div class="container">
+    <div class="section-kicker" data-i18n="galleryKicker">GAMING EXPERIENCE</div>
+    <h2 class="section-title" data-i18n="galleryTitle">THẾ GIỚI GAME CỦA BẠN</h2>
+    <p class="section-desc" data-i18n="galleryDesc">Khám phá không gian giải trí và những tựa game được yêu thích.</p>
     <div class="gallery-grid">
-      <article class="game-card">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=85" alt="Gaming">
-        <span class="game-name">PUBG</span>
-      </article>
-      <article class="game-card">
-        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900&q=85" alt="Gaming">
-        <span class="game-name">VALORANT</span>
-      </article>
-      <article class="game-card">
-        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900&q=85" alt="Gaming">
-        <span class="game-name">FREE FIRE</span>
-      </article>
-      <article class="game-card">
-        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=900&q=85" alt="Gaming">
-        <span class="game-name">ROBLOX</span>
-      </article>
-      <article class="game-card emulator-card">
-        <img src="./assets/ldplayer.png" alt="LDPlayer">
-        <span class="game-name">LDPLAYER</span>
-      </article>
-      <article class="game-card emulator-card">
-        <img src="./assets/bluestacks.png" alt="BlueStacks">
-        <span class="game-name">BLUESTACKS</span>
-      </article>
-      <article class="game-card emulator-card">
-        <img src="./assets/gameloop.png" alt="GameLoop">
-        <span class="game-name">GAMELOOP</span>
-      </article>
-      <article class="game-card emulator-card">
-        <img src="./assets/noxplayer.png" alt="NoxPlayer">
-        <span class="game-name">NOXPLAYER</span>
-      </article>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="Gaming setup" loading="lazy">
+        <span>PUBG / BATTLE ROYALE</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=900&q=85" alt="Gaming equipment" loading="lazy">
+        <span>COMPETITIVE GAMING</span>
+      </div>
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=85" alt="Gaming computer" loading="lazy">
+        <span>PC GAMING</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <h2>SẴN SÀNG BỨT PHÁ HIỆU SUẤT?</h2>
-  <p>Khám phá TTC PC OPTIMIZER và lựa chọn phiên bản phù hợp với máy tính Windows của bạn.</p>
-  <a class="btn btn-primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases">
-    <span class="btn-symbol">⇩</span> TẢI TTC PC OPTIMIZER
-  </a>
+<section class="final-cta" id="download">
+  <div class="container">
+    <h2 data-i18n="ctaTitle">SẴN SÀNG BỨT PHÁ HIỆU SUẤT?</h2>
+    <p data-i18n="ctaDesc">Bắt đầu trải nghiệm TTC PC OPTIMIZER ngay hôm nay.</p>
+    <a class="btn btn-primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener">
+      ⇩ <span data-i18n="downloadBtn">TẢI XUỐNG MIỄN PHÍ</span>
+    </a>
+  </div>
 </section>
 </main>
 
 <footer>
-  <div><strong>TTC PC OPTIMIZER</strong> — Bứt phá hiệu suất, nâng tầm trải nghiệm.</div>
-  <div>© 2026 TTC PC OPTIMIZER. All rights reserved.</div>
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      <strong>TTC PC OPTIMIZER</strong><br>
+      <span data-i18n="footerText">Tối ưu trải nghiệm, nâng tầm hiệu suất.</span><br>
+      © 2026 TTC PC OPTIMIZER. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="#" data-i18n="navHome">TRANG CHỦ</a>
+      <a href="#features" data-i18n="navFeatures">TÍNH NĂNG</a>
+      <a href="https://github.com/thanhcong3048/ttc-pc-optimizer" target="_blank" rel="noopener">GITHUB</a>
+    </div>
+  </div>
 </footer>
 
 <script>
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "×" : "☰";
-  });
-
-  mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    });
-  });
+const translations = {
+vi:{
+navHome:"TRANG CHỦ",navFeatures:"TÍNH NĂNG",navGuide:"HƯỚNG DẪN",navGallery:"HÌNH ẢNH",navDownload:"TẢI XUỐNG",
+eyebrow:"ULTIMATE PC GAMING OPTIMIZATION",
+heroTitle1:"BỨT PHÁ HIỆU SUẤT",heroTitle2:"THỐNG TRỊ MỌI CUỘC CHƠI",
+heroDesc:'Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng <strong>TTC PC OPTIMIZER</strong>.',
+benefit1:"Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.",benefit2:"Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.",benefit3:"Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.",
+downloadBtn:"TẢI XUỐNG MIỄN PHÍ",exploreBtn:"KHÁM PHÁ TÍNH NĂNG",windowsNote:"Dành cho máy tính Windows",languageNote:"Giao diện tiếng Việt",
+emulatorKicker:"HỖ TRỢ GIẢ LẬP",emulatorTitle:"TỐI ƯU TRẢI NGHIỆM CHƠI GAME",
+featureKicker:"SỨC MẠNH TTC",featureTitle:"TÍNH NĂNG NỔI BẬT",featureDesc:"Các công cụ hỗ trợ tối ưu Windows, giúp bạn quản lý tài nguyên và cải thiện trải nghiệm sử dụng PC.",
+feature1Title:"Tối ưu hiệu suất",feature1Desc:"Hỗ trợ quản lý tài nguyên hệ thống, giảm các tác vụ không cần thiết khi chơi game.",
+feature2Title:"Hỗ trợ tối ưu FPS",feature2Desc:"Hướng đến trải nghiệm chơi game ổn định hơn, hạn chế tình trạng giật lag do tác vụ nền.",
+feature3Title:"Hỗ trợ kết nối mạng",feature3Desc:"Hỗ trợ điều chỉnh một số thiết lập mạng phù hợp để hướng đến kết nối ổn định.",
+feature4Title:"Quản lý hệ thống",feature4Desc:"Theo dõi thông tin máy tính và các thành phần hệ thống quan trọng.",
+feature5Title:"Giao diện hiện đại",feature5Desc:"Thiết kế trực quan, dễ sử dụng và phù hợp với người dùng Windows.",
+feature6Title:"Hỗ trợ nhiều cấu hình",feature6Desc:"Hướng đến khả năng sử dụng trên nhiều cấu hình PC Windows khác nhau.",
+guideKicker:"BẮT ĐẦU NGAY",guideTitle:"HƯỚNG DẪN SỬ DỤNG",
+step1Title:"Tải phần mềm",step1Desc:"Truy cập trang tải xuống chính thức và tải phiên bản TTC PC OPTIMIZER mới nhất.",
+step2Title:"Cài đặt và khởi chạy",step2Desc:"Cài đặt phần mềm trên máy tính Windows và mở ứng dụng để bắt đầu.",
+step3Title:"Trải nghiệm tối ưu",step3Desc:"Chọn các tính năng phù hợp với nhu cầu và cấu hình máy tính của bạn.",
+galleryKicker:"GAMING EXPERIENCE",galleryTitle:"THẾ GIỚI GAME CỦA BẠN",galleryDesc:"Khám phá không gian giải trí và những tựa game được yêu thích.",
+ctaTitle:"SẴN SÀNG BỨT PHÁ HIỆU SUẤT?",ctaDesc:"Bắt đầu trải nghiệm TTC PC OPTIMIZER ngay hôm nay.",
+footerText:"Tối ưu trải nghiệm, nâng tầm hiệu suất."
+},
+en:{
+navHome:"HOME",navFeatures:"FEATURES",navGuide:"GUIDE",navGallery:"GALLERY",navDownload:"DOWNLOAD",
+eyebrow:"ULTIMATE PC GAMING OPTIMIZATION",
+heroTitle1:"BREAK THROUGH PERFORMANCE",heroTitle2:"DOMINATE EVERY GAME",
+heroDesc:'Free up resources, reduce system load and elevate your gaming experience with <strong>TTC PC OPTIMIZER</strong>.',
+benefit1:"FPS optimization support for improved gaming stability.",benefit2:"Network optimization aimed at lower, more stable ping.",benefit3:"Reduce unnecessary background tasks and free up PC resources.",
+downloadBtn:"DOWNLOAD FREE",exploreBtn:"EXPLORE FEATURES",windowsNote:"For Windows computers",languageNote:"Vietnamese interface available",
+emulatorKicker:"EMULATOR SUPPORT",emulatorTitle:"OPTIMIZE YOUR GAMING EXPERIENCE",
+featureKicker:"TTC POWER",featureTitle:"KEY FEATURES",featureDesc:"Windows optimization tools to help manage resources and improve your PC experience.",
+feature1Title:"Performance optimization",feature1Desc:"Manage system resources and reduce unnecessary tasks while gaming.",
+feature2Title:"FPS optimization support",feature2Desc:"Aim for smoother gaming and reduce interruptions caused by background tasks.",
+feature3Title:"Network support",feature3Desc:"Adjust selected network settings to help achieve a more stable connection.",
+feature4Title:"System management",feature4Desc:"Monitor computer information and important system components.",
+feature5Title:"Modern interface",feature5Desc:"An intuitive, easy-to-use design for Windows users.",
+feature6Title:"Multiple PC configurations",feature6Desc:"Designed with different Windows PC configurations in mind.",
+guideKicker:"GET STARTED",guideTitle:"HOW TO USE",
+step1Title:"Download",step1Desc:"Visit the official download page and get the latest version of TTC PC OPTIMIZER.",
+step2Title:"Install and launch",step2Desc:"Install the software on your Windows PC and open the application.",
+step3Title:"Optimize your experience",step3Desc:"Choose features that suit your needs and computer configuration.",
+galleryKicker:"GAMING EXPERIENCE",galleryTitle:"YOUR GAMING WORLD",galleryDesc:"Explore entertainment setups and popular games.",
+ctaTitle:"READY TO BOOST YOUR PERFORMANCE?",ctaDesc:"Start experiencing TTC PC OPTIMIZER today.",
+footerText:"Optimize your experience. Elevate your performance."
+},
+zh:{
+navHome:"首页",navFeatures:"功能",navGuide:"使用指南",navGallery:"图片",navDownload:"下载",
+eyebrow:"终极电脑游戏优化",
+heroTitle1:"突破性能极限",heroTitle2:"主宰每一场游戏",
+heroDesc:'释放系统资源，减轻系统负担，提升游戏体验。选择 <strong>TTC PC OPTIMIZER</strong>。',
+benefit1:"支持 FPS 优化，提升游戏稳定性。",benefit2:"优化网络连接，追求更低、更稳定的延迟。",benefit3:"减少不必要的后台任务，释放电脑资源。",
+downloadBtn:"免费下载",exploreBtn:"探索功能",windowsNote:"适用于 Windows 电脑",languageNote:"支持越南语界面",
+emulatorKicker:"模拟器支持",emulatorTitle:"优化游戏体验",
+featureKicker:"TTC 实力",featureTitle:"主要功能",featureDesc:"Windows 优化工具，帮助管理系统资源并改善电脑使用体验。",
+feature1Title:"性能优化",feature1Desc:"管理系统资源，减少游戏时不必要的后台任务。",
+feature2Title:"FPS 优化支持",feature2Desc:"帮助提升游戏流畅度，减少后台任务造成的干扰。",
+feature3Title:"网络连接支持",feature3Desc:"调整部分网络设置，帮助获得更稳定的连接。",
+feature4Title:"系统管理",feature4Desc:"查看电脑信息和重要系统组件。",
+feature5Title:"现代化界面",feature5Desc:"直观易用，适合 Windows 用户。",
+feature6Title:"支持多种电脑配置",feature6Desc:"面向不同配置的 Windows 电脑。",
+guideKicker:"立即开始",guideTitle:"使用指南",
+step1Title:"下载软件",step1Desc:"访问官方下载页面，获取最新版本。",
+step2Title:"安装并启动",step2Desc:"在 Windows 电脑上安装并打开软件。",
+step3Title:"开始优化",step3Desc:"根据需求和电脑配置选择合适的功能。",
+galleryKicker:"游戏体验",galleryTitle:"你的游戏世界",galleryDesc:"探索游戏空间与热门游戏。",
+ctaTitle:"准备好突破性能了吗？",ctaDesc:"立即体验 TTC PC OPTIMIZER。",
+footerText:"优化体验，提升性能。"
+},
+ja:{
+navHome:"ホーム",navFeatures:"機能",navGuide:"使い方",navGallery:"ギャラリー",navDownload:"ダウンロード",
+eyebrow:"究極のPCゲーム最適化",
+heroTitle1:"パフォーマンスを突破",heroTitle2:"すべてのゲームを制覇",
+heroDesc:'システムリソースを解放し、負荷を軽減してゲーム体験を向上。<strong>TTC PC OPTIMIZER</strong>。',
+benefit1:"FPS最適化をサポートし、ゲームの安定性を改善。",benefit2:"低く安定したPingを目指してネットワークを最適化。",benefit3:"不要なバックグラウンドタスクを減らし、PCリソースを解放。",
+downloadBtn:"無料ダウンロード",exploreBtn:"機能を見る",windowsNote:"Windows PC向け",languageNote:"ベトナム語インターフェース",
+emulatorKicker:"エミュレーター対応",emulatorTitle:"ゲーム体験を最適化",
+featureKicker:"TTCの力",featureTitle:"主な機能",featureDesc:"Windowsのリソース管理とPC体験の向上を支援するツール。",
+feature1Title:"パフォーマンス最適化",feature1Desc:"システムリソースを管理し、ゲーム中の不要なタスクを削減。",
+feature2Title:"FPS最適化サポート",feature2Desc:"バックグラウンドタスクによる妨げを減らし、滑らかなプレイを目指す。",
+feature3Title:"ネットワークサポート",feature3Desc:"一部のネットワーク設定を調整し、安定した接続を支援。",
+feature4Title:"システム管理",feature4Desc:"PC情報と重要なシステムコンポーネントを確認。",
+feature5Title:"モダンなインターフェース",feature5Desc:"直感的で使いやすいWindows向けデザイン。",
+feature6Title:"さまざまなPC構成に対応",feature6Desc:"さまざまなWindows PC構成を想定した設計。",
+guideKicker:"今すぐ開始",guideTitle:"使用ガイド",
+step1Title:"ソフトをダウンロード",step1Desc:"公式ダウンロードページから最新版を入手。",
+step2Title:"インストールして起動",step2Desc:"Windows PCにインストールしてアプリを開く。",
+step3Title:"最適化を体験",step3Desc:"ニーズとPC構成に合った機能を選択。",
+galleryKicker:"ゲーム体験",galleryTitle:"あなたのゲームの世界",galleryDesc:"ゲーム環境と人気タイトルをチェック。",
+ctaTitle:"パフォーマンスを高める準備はできましたか？",ctaDesc:"今すぐTTC PC OPTIMIZERを体験。",
+footerText:"体験を最適化し、性能を高める。"
+},
+ko:{
+navHome:"홈",navFeatures:"기능",navGuide:"사용 안내",navGallery:"갤러리",navDownload:"다운로드",
+eyebrow:"궁극의 PC 게임 최적화",
+heroTitle1:"성능의 한계를 돌파",heroTitle2:"모든 게임을 지배하라",
+heroDesc:'시스템 리소스를 확보하고 부하를 줄여 게임 경험을 향상하세요. <strong>TTC PC OPTIMIZER</strong>.',
+benefit1:"FPS 최적화를 지원하여 게임 안정성을 개선합니다.",benefit2:"더 낮고 안정적인 핑을 목표로 네트워크를 최적화합니다.",benefit3:"불필요한 백그라운드 작업을 줄이고 PC 리소스를 확보합니다.",
+downloadBtn:"무료 다운로드",exploreBtn:"기능 살펴보기",windowsNote:"Windows 컴퓨터용",languageNote:"베트남어 인터페이스 지원",
+emulatorKicker:"에뮬레이터 지원",emulatorTitle:"게임 경험 최적화",
+featureKicker:"TTC의 성능",featureTitle:"주요 기능",featureDesc:"시스템 리소스 관리와 PC 사용 경험 향상을 돕는 Windows 최적화 도구입니다.",
+feature1Title:"성능 최적화",feature1Desc:"시스템 리소스를 관리하고 게임 중 불필요한 작업을 줄입니다.",
+feature2Title:"FPS 최적화 지원",feature2Desc:"백그라운드 작업으로 인한 방해를 줄여 더 안정적인 게임을 지향합니다.",
+feature3Title:"네트워크 지원",feature3Desc:"일부 네트워크 설정을 조정하여 안정적인 연결을 지원합니다.",
+feature4Title:"시스템 관리",feature4Desc:"컴퓨터 정보와 중요한 시스템 구성 요소를 확인합니다.",
+feature5Title:"모던 인터페이스",feature5Desc:"직관적이고 사용하기 쉬운 Windows용 디자인입니다.",
+feature6Title:"다양한 PC 구성 지원",feature6Desc:"다양한 Windows PC 구성을 고려하여 설계되었습니다.",
+guideKicker:"지금 시작하기",guideTitle:"사용 방법",
+step1Title:"소프트웨어 다운로드",step1Desc:"공식 다운로드 페이지에서 최신 버전을 받으세요.",
+step2Title:"설치 및 실행",step2Desc:"Windows PC에 설치한 다음 앱을 실행하세요.",
+step3Title:"최적화 경험",step3Desc:"필요와 PC 구성에 맞는 기능을 선택하세요.",
+galleryKicker:"게임 경험",galleryTitle:"나만의 게임 세계",galleryDesc:"게임 환경과 인기 게임을 살펴보세요.",
+ctaTitle:"성능을 향상할 준비가 되었나요?",ctaDesc:"지금 TTC PC OPTIMIZER를 경험하세요.",
+footerText:"경험을 최적화하고 성능을 높이세요."
+},
+th:{
+navHome:"หน้าแรก",navFeatures:"คุณสมบัติ",navGuide:"คู่มือ",navGallery:"แกลเลอรี",navDownload:"ดาวน์โหลด",
+eyebrow:"สุดยอดการปรับแต่ง PC Gaming",
+heroTitle1:"ก้าวข้ามขีดจำกัดประสิทธิภาพ",heroTitle2:"ครองทุกเกม",
+heroDesc:'เพิ่มทรัพยากร ลดภาระระบบ และยกระดับประสบการณ์การเล่นเกมด้วย <strong>TTC PC OPTIMIZER</strong>',
+benefit1:"รองรับการปรับ FPS เพื่อเพิ่มความเสถียรในการเล่นเกม",benefit2:"ปรับแต่งเครือข่ายเพื่อมุ่งสู่ Ping ที่ต่ำและเสถียรขึ้น",benefit3:"ลดงานเบื้องหลังที่ไม่จำเป็นและเพิ่มทรัพยากร PC",
+downloadBtn:"ดาวน์โหลดฟรี",exploreBtn:"ดูคุณสมบัติ",windowsNote:"สำหรับคอมพิวเตอร์ Windows",languageNote:"รองรับอินเทอร์เฟซภาษาเวียดนาม",
+emulatorKicker:"รองรับอีมูเลเตอร์",emulatorTitle:"ปรับแต่งประสบการณ์การเล่นเกม",
+featureKicker:"พลัง TTC",featureTitle:"คุณสมบัติเด่น",featureDesc:"เครื่องมือปรับแต่ง Windows เพื่อช่วยจัดการทรัพยากรและปรับปรุงประสบการณ์ใช้งาน PC",
+feature1Title:"ปรับแต่งประสิทธิภาพ",feature1Desc:"จัดการทรัพยากรระบบและลดงานที่ไม่จำเป็นขณะเล่นเกม",
+feature2Title:"รองรับการปรับ FPS",feature2Desc:"มุ่งสู่การเล่นเกมที่เสถียรขึ้นและลดการรบกวนจากงานเบื้องหลัง",
+feature3Title:"รองรับเครือข่าย",feature3Desc:"ปรับการตั้งค่าเครือข่ายบางส่วนเพื่อช่วยให้การเชื่อมต่อเสถียรขึ้น",
+feature4Title:"จัดการระบบ",feature4Desc:"ตรวจสอบข้อมูลคอมพิวเตอร์และส่วนประกอบระบบที่สำคัญ",
+feature5Title:"อินเทอร์เฟซทันสมัย",feature5Desc:"ดีไซน์ใช้งานง่ายและเหมาะสำหรับผู้ใช้ Windows",
+feature6Title:"รองรับ PC หลายรูปแบบ",feature6Desc:"ออกแบบโดยคำนึงถึงคอมพิวเตอร์ Windows หลายรูปแบบ",
+guideKicker:"เริ่มต้นใช้งาน",guideTitle:"คู่มือการใช้งาน",
+step1Title:"ดาวน์โหลดซอฟต์แวร์",step1Desc:"ไปที่หน้าดาวน์โหลดอย่างเป็นทางการและดาวน์โหลดเวอร์ชันล่าสุด",
+step2Title:"ติดตั้งและเปิดใช้งาน",step2Desc:"ติดตั้งบนคอมพิวเตอร์ Windows และเปิดแอปพลิเคชัน",
+step3Title:"เริ่มปรับแต่ง",step3Desc:"เลือกคุณสมบัติที่เหมาะกับความต้องการและสเปกคอมพิวเตอร์",
+galleryKicker:"ประสบการณ์เกม",galleryTitle:"โลกเกมของคุณ",galleryDesc:"สำรวจพื้นที่เล่นเกมและเกมยอดนิยม",
+ctaTitle:"พร้อมยกระดับประสิทธิภาพแล้วหรือยัง?",ctaDesc:"เริ่มใช้งาน TTC PC OPTIMIZER ได้แล้ววันนี้",
+footerText:"ปรับแต่งประสบการณ์ ยกระดับประสิทธิภาพ"
 }
+};
+
+const languageSelect = document.getElementById("languageSelect");
+
+function setLanguage(lang){
+  const dictionary = translations[lang] || translations.vi;
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const key = element.dataset.i18n;
+    if(dictionary[key] !== undefined){
+      if(key === "heroDesc") element.innerHTML = dictionary[key];
+      else element.textContent = dictionary[key];
+    }
+  });
+
+  localStorage.setItem("ttc-language",lang);
+  languageSelect.value = lang;
+}
+
+const savedLanguage = localStorage.getItem("ttc-language") || "vi";
+setLanguage(savedLanguage);
+
+languageSelect.addEventListener("change",event=>{
+  setLanguage(event.target.value);
+});
+
+document.getElementById("menuBtn").addEventListener("click",()=>{
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
 </script>
+
 </body>
 </html>
