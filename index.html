@@ -4,1230 +4,623 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TTC PC OPTIMIZER - Công cụ hỗ trợ tối ưu Windows, tăng hiệu suất PC và nâng cao trải nghiệm chơi game.">
-<link rel="icon" type="image/png" href="./favicon.png?v=2">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="TTC PC OPTIMIZER - Hỗ trợ tối ưu Windows, FPS và trải nghiệm chơi game.">
+<link rel="icon" href="./favicon.png?v=2">
 <title>TTC PC OPTIMIZER - Bứt phá hiệu suất</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-  /* ===== TTC HERO GAMING BACKGROUND ===== */
-.hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #050914 !important;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(4, 9, 22, 0.98) 0%,
-            rgba(4, 9, 22, 0.88) 38%,
-            rgba(4, 9, 22, 0.18) 75%,
-            rgba(4, 9, 22, 0.10) 100%
-        ),
-        url("./assets/ttc-gaming-hero.png") center right / cover no-repeat;
-    opacity: 0.98;
-}
-
-.hero > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Ánh sáng xanh tím phía dưới banner */
-.hero::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #168cff, #a855f7, transparent);
-    box-shadow: 0 0 18px #387bff;
-    pointer-events: none;
-}
-
-/* ===== TICKER BẠC ÁNH KIM ===== */
-.ticker {
-    overflow: hidden;
-    position: relative;
-    width: 100%;
-    padding: 17px 0;
-    background: linear-gradient(180deg, #080e1b, #101827, #080e1b);
-    border-top: 1px solid rgba(135, 160, 195, 0.25);
-    border-bottom: 1px solid rgba(135, 160, 195, 0.25);
-}
-
-.ticker::before,
-.ticker::after {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    bottom: 0;
-    width: 90px;
-    pointer-events: none;
-}
-
-.ticker::before {
-    left: 0;
-    background: linear-gradient(90deg, #080e1b, transparent);
-}
-
-.ticker::after {
-    right: 0;
-    background: linear-gradient(270deg, #080e1b, transparent);
-}
-
-.ticker-track {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    animation: ttcTicker 42s linear infinite;
-}
-
-.ticker:hover .ticker-track {
-    animation-play-state: paused;
-}
-
-.ticker-group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    gap: 42px;
-    padding-right: 42px;
-}
-
-.ticker-item {
-    position: relative;
-    white-space: nowrap;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
-    color: #c4ccd8;
-    background: linear-gradient(
-        180deg,
-        #ffffff 0%,
-        #dce2ec 25%,
-        #929eaf 52%,
-        #f2f5fa 75%,
-        #9ca8b8 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 5px rgba(190, 205, 230, 0.25));
-    transition: filter 0.3s ease;
-}
-
-.ticker-item:hover {
-    filter: drop-shadow(0 0 8px rgba(210, 225, 255, 0.8));
-}
-
-.ticker-item::after {
-    content: "✦";
-    margin-left: 42px;
-    color: #8293ad;
-    -webkit-text-fill-color: #8293ad;
-    font-size: 11px;
-}
-
-@keyframes ttcTicker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-}
-
-@media (max-width: 768px) {
-    .hero::before {
-        background-position: 62% center;
-        opacity: 0.55;
-    }
-
-    .hero::before {
-        background-image:
-            linear-gradient(90deg, rgba(4,9,22,.95), rgba(4,9,22,.65)),
-            url("./assets/ttc-gaming-hero.png");
-        background-size: cover;
-    }
-
-    .ticker {
-        padding: 13px 0;
-    }
-
-    .ticker-item {
-        font-size: 12px;
-    }
-
-    .ticker-group {
-        gap: 25px;
-        padding-right: 25px;
-    }
-
-    .ticker-item::after {
-        margin-left: 25px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .ticker-track {
-        animation: none;
-    }
-}
 :root {
-  --bg:#060b14;
-  --panel:#0c1524;
-  --blue:#1677ff;
-  --cyan:#29d8ff;
-  --white:#f5f8ff;
-  --muted:#a5b4ca;
-  --border:rgba(130,170,220,.15);
+  --bg:#050914;
+  --panel:#0c1729;
+  --blue:#08baff;
+  --purple:#9255ff;
+  --text:#f5f8ff;
+  --muted:#a8b7cc;
 }
-* {margin:0;padding:0;box-sizing:border-box}
-html {scroll-behavior:smooth}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
 body {
-  font-family:'Be Vietnam Pro',sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  overflow-x:hidden;
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Be Vietnam Pro",Arial,sans-serif;
 }
-a {color:inherit;text-decoration:none}
-button {font:inherit;cursor:pointer}
-.container {width:min(1160px,90%);margin:auto}
+a {text-decoration:none;color:inherit}
+.container {width:min(1200px,calc(100% - 40px));margin:auto}
 
 /* HEADER */
 header {
-  height:82px;
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:rgba(6,11,20,.88);
+  position:sticky;top:0;z-index:100;height:76px;
+  background:rgba(4,9,20,.91);
   backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--border);
+  border-bottom:1px solid rgba(130,170,230,.15);
 }
-.nav {
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+.header-inner {
+  height:100%;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-.logo {
-  font-size:20px;
-  font-weight:900;
-  letter-spacing:-1px;
-  white-space:nowrap;
+.logo {font-size:20px;font-weight:900;letter-spacing:-.7px}
+.logo span {color:var(--blue)}
+nav {display:flex;gap:28px;font-size:13px;font-weight:600;color:#d5dfef}
+nav a:hover {color:var(--blue)}
+.actions {display:flex;align-items:center;gap:10px}
+select {
+  background:#101b2e;color:white;border:1px solid #344762;
+  padding:10px 12px;border-radius:30px;outline:none;
 }
-.logo span {color:var(--cyan)}
-.nav-links {display:flex;align-items:center;gap:30px}
-.nav-links a {
-  color:#c1cde0;
-  font-size:13px;
-  font-weight:600;
-  transition:.2s;
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 21px;border-radius:11px;font-size:13px;
+  font-weight:800;transition:.25s;border:1px solid transparent;
+  cursor:pointer;
 }
-.nav-links a:hover {color:var(--cyan)}
-.nav-actions {display:flex;align-items:center;gap:10px}
-.language {
-  color:white;
-  background:#111e31;
-  border:1px solid var(--border);
-  padding:11px 14px;
-  border-radius:30px;
-  outline:none;
+.btn:hover {transform:translateY(-3px)}
+.primary {
+  background:linear-gradient(110deg,#087bff,#12c8f5);
+  color:white;box-shadow:0 0 24px #087bff55;
 }
-.language option {background:#101a2b}
-.top-download,.main-button {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(110deg,#0878ff,#16b9ed);
-  color:white;
-  font-size:13px;
-  font-weight:800;
-  border-radius:40px;
-  padding:14px 23px;
-  border:0;
-  box-shadow:0 5px 25px rgba(0,126,255,.22);
-  transition:.25s;
+.outline {
+  border-color:#168edc;color:white;
+  background:#07172cbb;
 }
-.top-download:hover,.main-button:hover {
-  transform:translateY(-3px);
-  box-shadow:0 8px 32px rgba(0,160,255,.4);
-}
-.menu-button {
-  display:none;
-  color:white;
-  background:#14243a;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px 13px;
-  font-size:20px;
-}
+.menu {display:none;background:none;color:white;border:1px solid #33445d;
+  border-radius:9px;padding:8px 12px;font-size:20px}
 
 /* HERO */
 .hero {
-  min-height:650px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  overflow:hidden;
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:660px;display:flex;align-items:center;
   background:
-    radial-gradient(ellipse at 78% 48%,rgba(0,111,255,.23),transparent 38%),
-    radial-gradient(ellipse at 10% 10%,rgba(0,206,255,.09),transparent 40%),
-    #060b14;
+    radial-gradient(ellipse at 77% 42%,#174b91 0%,transparent 35%),
+    radial-gradient(ellipse at 85% 70%,#50217b 0%,transparent 35%),
+    linear-gradient(110deg,#050914 15%,#08172c 55%,#071126);
 }
 .hero:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:linear-gradient(rgba(60,140,255,.035) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(60,140,255,.035) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(to bottom,black,transparent);
+  content:"";position:absolute;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(90deg,#050914 0%,#050914ed 34%,#05091488 58%,transparent 100%),
+    repeating-linear-gradient(0deg,transparent 0 59px,#6abfff0a 60px),
+    repeating-linear-gradient(90deg,transparent 0 59px,#6abfff0a 60px);
 }
-.hero-content {
-  position:relative;
-  z-index:2;
-  max-width:720px;
-  padding:100px 0;
+.hero:after {
+  content:"";position:absolute;right:-120px;top:10%;
+  width:650px;height:650px;border-radius:50%;
+  border:1px solid #38aaff25;
+  box-shadow:0 0 0 45px #38aaff09,0 0 0 100px #38aaff06;
+  z-index:-1;
 }
+.hero-content {max-width:660px;padding:85px 0 100px;position:relative;z-index:2}
 .eyebrow {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:#6cceff;
-  border:1px solid rgba(45,174,255,.3);
-  background:rgba(18,107,180,.12);
-  padding:9px 15px;
-  border-radius:30px;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  margin-bottom:27px;
+  color:#65d9ff;font-size:11px;font-weight:900;
+  letter-spacing:2px;margin-bottom:18px;
 }
 .eyebrow:before {
-  content:"";
-  width:7px;height:7px;
-  border-radius:50%;
-  background:#24d7ff;
-  box-shadow:0 0 12px #24d7ff;
+  content:"";display:inline-block;width:25px;height:2px;
+  background:var(--blue);margin:0 10px 4px 0;
 }
-.hero h1 {
-  font-size:clamp(36px,5.5vw,66px);
-  line-height:1.15;
-  letter-spacing:-2.5px;
-  font-weight:900;
-  margin-bottom:22px;
+h1 {
+  font-size:clamp(37px,5.3vw,65px);line-height:1.12;
+  letter-spacing:-2px;margin:0 0 22px;font-weight:900;
 }
-.gradient-text {
-  background:linear-gradient(90deg,#45aaff,#36e3ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+h1 span {display:block}
+h1 span:last-child {
+  background:linear-gradient(90deg,#fff,#9edcff,#b17aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero-description {
-  max-width:650px;
-  font-size:16px;
-  line-height:1.9;
-  color:#b3c2d7;
-  margin-bottom:25px;
-}
-.benefits {
-  display:grid;
-  gap:13px;
-  margin-bottom:32px;
-}
-.benefit {
-  color:#e0eaf8;
-  font-size:14px;
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-}
+.hero-desc {font-size:15px;line-height:1.9;color:#d5e2f5;max-width:570px}
+.benefits {list-style:none;padding:0;margin:25px 0;display:grid;gap:12px}
+.benefits li {display:flex;gap:11px;font-size:13px;color:#e4edfa}
 .check {
-  color:#37d8ff;
-  font-weight:900;
-  font-size:17px;
+  width:20px;height:20px;flex-shrink:0;border:1px solid #12caff;
+  color:#12caff;border-radius:50%;display:grid;place-items:center;
+  font-size:12px;box-shadow:0 0 12px #08baff44;
 }
-.hero-buttons {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
-.secondary-button {
-  border:1px solid rgba(160,190,230,.28);
-  color:white;
-  border-radius:40px;
-  padding:14px 22px;
-  font-size:13px;
-  font-weight:700;
-  transition:.2s;
-}
-.secondary-button:hover {border-color:var(--cyan);color:var(--cyan)}
-.hero-note {margin-top:20px;color:#71849e;font-size:11px}
-.hero-visual {
-  position:absolute;
-  width:430px;
-  height:430px;
-  right:2%;
-  top:50%;
-  transform:translateY(-50%);
-  border-radius:50%;
-  border:1px solid rgba(39,177,255,.22);
-  background:radial-gradient(circle,rgba(0,126,255,.16),rgba(0,50,110,.04) 55%,transparent 70%);
-  box-shadow:0 0 100px rgba(0,119,255,.13),inset 0 0 80px rgba(0,140,255,.1);
-}
-.visual-ring {
-  position:absolute;
-  inset:35px;
-  border:1px solid rgba(53,195,255,.35);
-  border-radius:50%;
-  animation:rotate 25s linear infinite;
-}
-.visual-ring:before,.visual-ring:after {
-  content:"";
-  position:absolute;
-  width:12px;height:12px;
-  background:#34dfff;
-  border-radius:50%;
-  box-shadow:0 0 20px #16aaff;
-}
-.visual-ring:before {top:30px;left:50px}
-.visual-ring:after {bottom:50px;right:30px}
-.visual-chip {
-  position:absolute;
-  inset:95px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  border:1px solid rgba(54,191,255,.4);
-  border-radius:32px;
-  background:linear-gradient(145deg,rgba(17,81,145,.65),rgba(5,16,35,.9));
-  box-shadow:0 0 70px rgba(0,139,255,.24);
-}
-.visual-chip strong {font-size:68px;font-weight:900;letter-spacing:-5px}
-.visual-chip span {font-size:12px;letter-spacing:4px;color:#5bdcff;font-weight:800}
-.visual-chip small {font-size:10px;color:#a9c8e9;margin-top:13px}
-@keyframes rotate {to{transform:rotate(360deg)}}
+.hero-buttons {display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}
+.note {font-size:12px;color:#aebfd5}
 
-/* GAME TICKER */
-.ticker-section {
-  padding:25px 0;
-  background:#0b1422;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-  overflow:hidden;
+/* GAME VISUALS */
+.game-scene {
+  position:absolute;right:4%;top:50%;transform:translateY(-50%);
+  width:43%;height:480px;z-index:0;pointer-events:none;
 }
-.ticker-title {
-  text-align:center;
-  color:#7f94b0;
-  font-size:10px;
-  letter-spacing:3px;
-  font-weight:800;
-  margin-bottom:19px;
+.scene-glow {
+  position:absolute;inset:15%;border-radius:50%;
+  background:#087bff33;filter:blur(75px);
 }
-.ticker {overflow:hidden}
-.ticker-track {
-  display:flex;
-  width:max-content;
-  animation:marquee 36s linear infinite;
+.scene-card {
+  position:absolute;background:linear-gradient(145deg,#162c49dd,#081426ee);
+  border:1px solid #7bbaff55;border-radius:17px;
+  box-shadow:0 20px 55px #0008,0 0 25px #168bff20;
+  backdrop-filter:blur(10px);padding:15px;
+  animation:float 6s ease-in-out infinite;
 }
-.ticker:hover .ticker-track {animation-play-state:paused}
-.ticker-group {display:flex;align-items:center;gap:48px;padding-right:48px}
+.scene-card strong {display:block;font-size:13px;letter-spacing:.4px}
+.scene-card small {display:block;color:#9eb5d2;font-size:9px;margin-top:5px}
+.scene-card .symbol {font-size:29px;margin-bottom:9px}
+.card-one {width:175px;top:25px;left:7%;transform:rotate(-8deg)}
+.card-two {width:190px;top:85px;right:4%;animation-delay:-2s;transform:rotate(7deg)}
+.card-three {width:180px;bottom:45px;left:12%;animation-delay:-3s;transform:rotate(5deg)}
+.card-four {width:190px;bottom:15px;right:2%;animation-delay:-1s;transform:rotate(-7deg)}
+.card-five {width:165px;top:210px;left:39%;animation-delay:-4s;transform:rotate(2deg)}
+.scene-center {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:170px;height:170px;border-radius:50%;
+  border:1px solid #4bbaff88;
+  background:radial-gradient(circle,#1475c755,#081b35aa 65%,transparent 66%);
+  display:grid;place-items:center;text-align:center;
+  box-shadow:0 0 55px #128cff44,inset 0 0 30px #128cff33;
+}
+.scene-center b {font-size:20px;line-height:1.2}
+.scene-center span {display:block;color:#7fdcff;font-size:9px;letter-spacing:2px}
+
+/* TICKER */
+.ticker {
+  overflow:hidden;padding:18px 0;
+  background:linear-gradient(180deg,#0d1727,#151e2c,#0a1220);
+  border-top:1px solid #a7bad52b;border-bottom:1px solid #a7bad52b;
+  position:relative;
+}
+.ticker:before,.ticker:after {
+  content:"";position:absolute;z-index:2;top:0;bottom:0;width:65px;
+}
+.ticker:before {left:0;background:linear-gradient(90deg,#0d1727,transparent)}
+.ticker:after {right:0;background:linear-gradient(270deg,#0a1220,transparent)}
+.track {display:flex;width:max-content;animation:marquee 48s linear infinite}
+.ticker:hover .track {animation-play-state:paused}
+.ticker-group {display:flex;align-items:center;gap:35px;padding-right:35px}
 .ticker-item {
-  color:#b6c7dc;
-  font-size:14px;
-  font-weight:800;
-  white-space:nowrap;
-  display:flex;
-  align-items:center;
-  gap:10px;
+  white-space:nowrap;font-size:13px;font-weight:900;
+  letter-spacing:1.3px;
+  background:linear-gradient(180deg,#fff,#cbd4e0 40%,#8291a5 55%,#f4f7fc);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 5px #d5e3f044);
 }
-.ticker-item span {color:#2dbdff;font-size:19px}
+.ticker-item:after {
+  content:"✦";margin-left:35px;color:#8d9db2;
+  -webkit-text-fill-color:#8d9db2;font-size:10px;
+}
 @keyframes marquee {to{transform:translateX(-50%)}}
+@keyframes float {
+  0%,100%{translate:0 0}
+  50%{translate:0 -13px}
+}
 
 /* SECTIONS */
-section.content-section {padding:100px 0}
-.section-heading {text-align:center;max-width:720px;margin:0 auto 50px}
-.section-label {
-  color:#39baff;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:15px;
-}
-.section-heading h2 {
-  font-size:clamp(28px,4vw,42px);
-  line-height:1.25;
-  font-weight:900;
-  letter-spacing:-1px;
-}
-.section-heading p {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.9;
-  margin-top:15px;
-}
-
-/* FEATURES */
-.features-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
+section.content {padding:85px 0}
+.kicker {text-align:center;color:#55cfff;font-size:11px;font-weight:900;letter-spacing:2px}
+.section-title {text-align:center;font-size:clamp(27px,3.5vw,39px);margin:10px 0;font-weight:900}
+.section-desc {text-align:center;color:var(--muted);font-size:13px;max-width:680px;margin:0 auto 40px;line-height:1.9}
+.feature-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
 .feature-card {
-  padding:30px;
-  min-height:210px;
-  background:linear-gradient(145deg,#101d30,#0a1220);
-  border:1px solid var(--border);
-  border-radius:22px;
-  transition:.25s;
+  padding:25px;border:1px solid #819fc52b;border-radius:17px;
+  background:linear-gradient(145deg,#11213a,#091323);
+  transition:.25s;min-height:185px;
 }
-.feature-card:hover {
-  transform:translateY(-6px);
-  border-color:rgba(35,177,255,.5);
-  box-shadow:0 15px 45px rgba(0,90,180,.12);
-}
+.feature-card:hover {transform:translateY(-5px);border-color:#20baff88;box-shadow:0 15px 35px #087bff18}
 .feature-icon {
-  width:48px;height:48px;
-  border-radius:15px;
-  display:grid;place-items:center;
-  background:rgba(0,137,255,.13);
-  color:#47c5ff;
-  font-size:23px;
-  margin-bottom:22px;
+  width:44px;height:44px;border-radius:13px;
+  display:grid;place-items:center;background:#0daaff1c;
+  border:1px solid #19baff44;font-size:22px;margin-bottom:15px;
 }
-.feature-card h3 {font-size:16px;margin-bottom:11px}
-.feature-card p {font-size:12px;line-height:1.8;color:var(--muted)}
-
-/* STEPS */
-.steps-section {
-  background:linear-gradient(180deg,#0b1422,#08101c);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-.steps-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.step-card {
-  text-align:center;
-  padding:30px 22px;
-  background:#0d1a2b;
-  border:1px solid var(--border);
-  border-radius:22px;
-}
-.step-number {
-  width:60px;height:60px;
-  margin:0 auto 22px;
-  display:grid;place-items:center;
-  border-radius:18px;
-  color:#4acaff;
-  font-size:23px;
-  font-weight:900;
-  background:rgba(0,137,255,.13);
-  border:1px solid rgba(47,174,255,.3);
-}
-.step-card h3 {font-size:17px;margin-bottom:12px}
-.step-card p {font-size:12px;line-height:1.8;color:var(--muted)}
-.steps-download {text-align:center;margin-top:38px}
-.steps-download p {font-size:11px;color:#8295ae;margin-top:13px}
-
-/* GAMES */
-.games-section {background:#060b14}
-.games-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
-}
+.feature-card h3 {font-size:15px;margin:0 0 8px}
+.feature-card p {font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+.steps {background:radial-gradient(ellipse at 50% 0,#1263b51b,transparent 65%),#070e1b}
+.step-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card {padding:25px;border:1px solid #819fc52b;background:#0d192b;border-radius:17px}
+.step-number {font-size:35px;font-weight:900;color:#20baff}
+.step-card h3 {font-size:15px;margin:8px 0}
+.step-card p {font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+.games-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .game-card {
-  position:relative;
-  overflow:hidden;
-  border-radius:18px;
-  border:1px solid var(--border);
-  background:#101a2a;
-  aspect-ratio:1.35/1;
-  transition:.25s;
+  min-height:75px;padding:15px;display:grid;place-content:center;text-align:center;
+  border:1px solid #8299ba33;border-radius:13px;
+  background:linear-gradient(145deg,#14243a,#091322);
+  font-size:13px;font-weight:900;transition:.2s;
 }
-.game-card:hover {
-  transform:translateY(-5px);
-  border-color:#2cafff;
-  box-shadow:0 10px 35px rgba(0,117,255,.18);
+.game-card:hover {border-color:#19baff;color:#6cdbff;transform:translateY(-3px)}
+.game-card small {font-size:9px;color:#8fa6c3;margin-top:4px}
+.download-band {
+  padding:45px 25px;text-align:center;border-radius:22px;
+  border:1px solid #238ce755;
+  background:radial-gradient(ellipse at 80% 20%,#8b42ff22,transparent 40%),linear-gradient(110deg,#10223b,#091321);
 }
-.game-card img {
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-  transition:.4s;
-}
-.game-card:hover img {transform:scale(1.06)}
-.game-card:after {
-  content:"";
-  position:absolute;
-  inset:30% 0 0;
-  background:linear-gradient(transparent,rgba(2,8,17,.94));
-}
-.game-name {
-  position:absolute;
-  z-index:2;
-  bottom:15px;left:15px;right:10px;
-  font-size:14px;
-  font-weight:800;
-}
-.game-disclaimer {
-  text-align:center;
-  color:#74869f;
-  font-size:11px;
-  line-height:1.8;
-  margin-top:25px;
-}
+.download-band h2 {font-size:30px;margin:0 0 10px}
+.download-band p {font-size:13px;color:var(--muted);margin:0 auto 22px}
+footer {border-top:1px solid #819fc526;padding:27px 0;color:#899bb4;font-size:11px}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 
-/* FOOTER */
-footer {
-  padding:45px 0;
-  background:#080e18;
-  border-top:1px solid var(--border);
-}
-.footer-inner {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.footer-brand {font-size:18px;font-weight:900}
-.footer-brand span {color:var(--cyan)}
-.footer-copy {font-size:11px;color:#71839b;line-height:1.8}
-.footer-links {display:flex;gap:20px;flex-wrap:wrap}
-.footer-links a {font-size:12px;color:#a7b8ce}
-.footer-links a:hover {color:var(--cyan)}
-
-/* RESPONSIVE */
+/* MOBILE */
 @media(max-width:900px) {
-  .nav-links {gap:15px}
-  .hero-visual {right:-170px;opacity:.45}
-  .hero-content {max-width:680px}
+  .game-scene {right:-8%;opacity:.75;width:50%}
+  .feature-grid {grid-template-columns:repeat(2,1fr)}
   .games-grid {grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:680px) {
-  header {height:70px}
+@media(max-width:700px) {
+  header {height:68px}
   .logo {font-size:16px}
-  .menu-button {display:block}
-  .nav-links {
-    display:none;
-    position:absolute;
-    top:70px;left:0;right:0;
-    padding:22px 5%;
-    background:#0b1422;
-    border-bottom:1px solid var(--border);
-    flex-direction:column;
-    align-items:flex-start;
+  nav {
+    display:none;position:absolute;top:68px;left:0;right:0;
+    background:#071020;padding:20px;flex-direction:column;
+    align-items:flex-start;border-bottom:1px solid #31445e;
   }
-  .nav-links.open {display:flex}
-  .nav-actions {gap:6px}
-  .language {padding:9px 8px;font-size:11px;max-width:105px}
-  .top-download {padding:10px 12px;font-size:10px}
-  .hero {min-height:650px}
-  .hero-content {padding:85px 0}
-  .hero h1 {letter-spacing:-1.5px}
-  .hero-description {font-size:14px}
-  .hero-visual {width:280px;height:280px;right:-180px;opacity:.3}
-  .visual-chip {inset:65px}
-  .visual-chip strong {font-size:45px}
-  section.content-section {padding:75px 0}
-  .features-grid {grid-template-columns:1fr}
-  .steps-grid {grid-template-columns:1fr}
-  .games-grid {grid-template-columns:repeat(2,1fr);gap:12px}
-  .game-name {font-size:12px;left:10px;bottom:10px}
-  .footer-inner {flex-direction:column;align-items:flex-start}
+  nav.open {display:flex}
+  .menu {display:block}
+  .actions .primary {display:none}
+  select {font-size:11px;padding:8px}
+  .hero {min-height:760px;align-items:flex-end}
+  .hero-content {padding:320px 0 55px}
+  .game-scene {top:5%;right:0;transform:none;width:100%;height:300px;opacity:.8}
+  .scene-center {width:120px;height:120px}
+  .scene-center b {font-size:16px}
+  .card-one {top:10px;left:0;width:125px}
+  .card-two {top:20px;right:0;width:130px}
+  .card-three {bottom:5px;left:2%;width:135px}
+  .card-four {bottom:0;right:0;width:140px}
+  .card-five {top:125px;left:36%;width:125px}
+  .scene-card {padding:10px}
+  .scene-card .symbol {font-size:20px}
+  .scene-card strong {font-size:10px}
+  .scene-card small {font-size:8px}
+  h1 {font-size:37px;letter-spacing:-1px}
+  .hero-desc {font-size:13px}
+  .benefits li {font-size:12px}
+  .hero-buttons .btn {width:100%}
+  section.content {padding:65px 0}
+  .feature-grid,.step-grid {grid-template-columns:1fr}
+  .games-grid {grid-template-columns:repeat(2,1fr)}
+  .section-desc {margin-bottom:28px}
+  .footer-inner {justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce) {
+  .track,.scene-card {animation:none}
+  html {scroll-behavior:auto}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container nav">
-    <a class="logo" href="#home">TTC <span>PC OPTIMIZER</span></a>
+  <div class="container header-inner">
+    <a href="#home" class="logo">TTC PC <span>OPTIMIZER</span></a>
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" data-i18n="home">Trang chủ</a>
-      <a href="#features" data-i18n="features">Tính năng</a>
-      <a href="#steps" data-i18n="steps">Hướng dẫn</a>
-      <a href="#games" data-i18n="games">Trò chơi</a>
+    <nav id="mainNav">
+      <a href="#home" data-i18n="navHome">Trang chủ</a>
+      <a href="#features" data-i18n="navFeatures">Tính năng</a>
+      <a href="#steps" data-i18n="navSteps">Hướng dẫn</a>
+      <a href="#games" data-i18n="navGames">Game & giả lập</a>
     </nav>
 
-    <div class="nav-actions">
-      <select class="language" id="languageSelect" aria-label="Select language">
-        <option value="vi">🇻🇳 Tiếng Việt</option>
-        <option value="en">🇬🇧 English</option>
-        <option value="zh">🇨🇳 中文</option>
-        <option value="ja">🇯🇵 日本語</option>
-        <option value="ko">🇰🇷 한국어</option>
-        <option value="th">🇹🇭 ไทย</option>
-        <option value="fr">🇫🇷 Français</option>
-        <option value="de">🇩🇪 Deutsch</option>
-        <option value="es">🇪🇸 Español</option>
-        <option value="ru">🇷🇺 Русский</option>
+    <div class="actions">
+      <select id="languageSelect" aria-label="Chọn ngôn ngữ">
+        <option value="vi">Tiếng Việt</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="th">ไทย</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
       </select>
-      <a class="top-download" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="download">TẢI NGAY</a>
-      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <a class="btn primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener">↓ TẢI NGAY</a>
     </div>
+    <button class="menu" id="menuToggle" aria-label="Mở menu">☰</button>
   </div>
 </header>
 
 <main>
 <section class="hero" id="home">
+  <div class="game-scene">
+    <div class="scene-glow"></div>
+    <div class="scene-card card-one"><div class="symbol">🎮</div><strong>VALORANT</strong><small>PC GAMING</small></div>
+    <div class="scene-card card-two"><div class="symbol">⚔️</div><strong>PUBG BATTLEGROUNDS</strong><small>PC GAMING</small></div>
+    <div class="scene-card card-three"><div class="symbol">🚀</div><strong>LDPLAYER</strong><small>ANDROID EMULATOR</small></div>
+    <div class="scene-card card-four"><div class="symbol">🎯</div><strong>GAMELOOP</strong><small>ANDROID EMULATOR</small></div>
+    <div class="scene-card card-five"><div class="symbol">⚡</div><strong>BLUESTACKS</strong><small>ANDROID EMULATOR</small></div>
+    <div class="scene-center"><div><b>TTC<br>OPTIMIZER</b><span>GAMING PERFORMANCE</span></div></div>
+  </div>
+
   <div class="container">
     <div class="hero-content">
       <div class="eyebrow" data-i18n="eyebrow">GIẢI PHÁP TỐI ƯU PC</div>
-
       <h1>
-        <span data-i18n="headline1">BỨT PHÁ HIỆU SUẤT</span><br>
-        <span class="gradient-text" data-i18n="headline2">THỐNG TRỊ MỌI CUỘC CHƠI</span>
+        <span data-i18n="heroTitle1">BỨT PHÁ HIỆU SUẤT</span>
+        <span data-i18n="heroTitle2">THỐNG TRỊ MỌI CUỘC CHƠI</span>
       </h1>
-
-      <p class="hero-description" data-i18n="description">
+      <p class="hero-desc" data-i18n="heroDesc">
         Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng TTC PC OPTIMIZER.
       </p>
-
-      <div class="benefits">
-        <div class="benefit"><span class="check">✓</span><span data-i18n="benefit1">Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.</span></div>
-        <div class="benefit"><span class="check">✓</span><span data-i18n="benefit2">Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.</span></div>
-        <div class="benefit"><span class="check">✓</span><span data-i18n="benefit3">Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.</span></div>
-      </div>
-
+      <ul class="benefits">
+        <li><span class="check">✓</span><span data-i18n="benefit1">Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.</span></li>
+        <li><span class="check">✓</span><span data-i18n="benefit2">Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.</span></li>
+        <li><span class="check">✓</span><span data-i18n="benefit3">Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.</span></li>
+      </ul>
       <div class="hero-buttons">
-        <a class="main-button" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="downloadFree">TẢI XUỐNG MIỄN PHÍ</a>
-        <a class="secondary-button" href="#features" data-i18n="learnMore">KHÁM PHÁ TÍNH NĂNG</a>
+        <a class="btn primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="downloadFree">↓ TẢI XUỐNG MIỄN PHÍ</a>
+        <a class="btn outline" href="#features" data-i18n="explore">▶ KHÁM PHÁ TÍNH NĂNG</a>
       </div>
-      <p class="hero-note" data-i18n="heroNote">Dành cho máy tính Windows • Giao diện tiếng Việt</p>
-    </div>
-  </div>
-
-  <div class="hero-visual" aria-hidden="true">
-    <div class="visual-ring"></div>
-    <div class="visual-chip">
-      <strong>TTC</strong>
-      <span>OPTIMIZER</span>
-      <small>PC PERFORMANCE</small>
+      <div class="note" data-i18n="windowsNote">⊞ Dành cho máy tính Windows • Giao diện tiếng Việt</div>
     </div>
   </div>
 </section>
 
-<!-- DẢI GAME CHẠY NGANG -->
 <section class="ticker">
-    <div class="ticker-track">
-
-        <div class="ticker-group">
-            <span class="ticker-item">PUBG</span>
-            <span class="ticker-item">VALORANT</span>
-            <span class="ticker-item">FORTNITE</span>
-            <span class="ticker-item">ROBLOX</span>
-            <span class="ticker-item">DELTA FORCE</span>
-            <span class="ticker-item">CALL OF DUTY</span>
-            <span class="ticker-item">RAINBOW SIX SIEGE</span>
-            <span class="ticker-item">MARVEL RIVALS</span>
-            <span class="ticker-item">LDPLAYER</span>
-            <span class="ticker-item">BLUESTACKS</span>
-            <span class="ticker-item">GAMELOOP</span>
-            <span class="ticker-item">NOXPLAYER</span>
-            <span class="ticker-item">MUMU PLAYER</span>
-            <span class="ticker-item">MEMU PLAY</span>
-        </div>
-
-        <!-- Lặp lại để chạy liên tục -->
-        <div class="ticker-group" aria-hidden="true">
-            <span class="ticker-item">PUBG</span>
-            <span class="ticker-item">VALORANT</span>
-            <span class="ticker-item">FORTNITE</span>
-            <span class="ticker-item">ROBLOX</span>
-            <span class="ticker-item">DELTA FORCE</span>
-            <span class="ticker-item">CALL OF DUTY</span>
-            <span class="ticker-item">RAINBOW SIX SIEGE</span>
-            <span class="ticker-item">MARVEL RIVALS</span>
-            <span class="ticker-item">LDPLAYER</span>
-            <span class="ticker-item">BLUESTACKS</span>
-            <span class="ticker-item">GAMELOOP</span>
-            <span class="ticker-item">NOXPLAYER</span>
-            <span class="ticker-item">MUMU PLAYER</span>
-            <span class="ticker-item">MEMU PLAY</span>
-        </div>
-
+  <div class="track">
+    <div class="ticker-group">
+      <span class="ticker-item">PUBG</span>
+      <span class="ticker-item">VALORANT</span>
+      <span class="ticker-item">FORTNITE</span>
+      <span class="ticker-item">ROBLOX</span>
+      <span class="ticker-item">DELTA FORCE</span>
+      <span class="ticker-item">CALL OF DUTY</span>
+      <span class="ticker-item">RAINBOW SIX SIEGE</span>
+      <span class="ticker-item">MARVEL RIVALS</span>
+      <span class="ticker-item">LDPLAYER</span>
+      <span class="ticker-item">BLUESTACKS</span>
+      <span class="ticker-item">GAMELOOP</span>
+      <span class="ticker-item">NOXPLAYER</span>
+      <span class="ticker-item">MUMU PLAYER</span>
+      <span class="ticker-item">MEMU PLAY</span>
     </div>
-</section>
-
-<!-- TÍNH NĂNG -->
-<section class="content-section" id="features">
-  <div class="container">
-    <div class="section-heading">
-      <div class="section-label" data-i18n="featureLabel">SỨC MẠNH TỐI ƯU</div>
-      <h2 data-i18n="featureTitle">Tối ưu thông minh. Trải nghiệm khác biệt.</h2>
-      <p data-i18n="featureDescription">Những công cụ thiết thực giúp bạn quản lý và chăm sóc máy tính Windows thuận tiện hơn.</p>
-    </div>
-
-    <div class="features-grid">
-      <article class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3 data-i18n="feature1Title">Hỗ trợ tăng FPS</h3>
-        <p data-i18n="feature1Text">Hỗ trợ tinh chỉnh hệ thống để cải thiện trải nghiệm chơi game tùy cấu hình máy.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">◉</div>
-        <h3 data-i18n="feature2Title">Tối ưu kết nối</h3>
-        <p data-i18n="feature2Text">Hỗ trợ kiểm tra và tối ưu một số thiết lập mạng trên Windows.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">▤</div>
-        <h3 data-i18n="feature3Title">Quản lý hệ thống</h3>
-        <p data-i18n="feature3Text">Theo dõi và quản lý những thành phần quan trọng trên máy tính.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">✦</div>
-        <h3 data-i18n="feature4Title">Giải phóng tài nguyên</h3>
-        <p data-i18n="feature4Text">Hỗ trợ giảm bớt những tác vụ nền không cần thiết.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">⌘</div>
-        <h3 data-i18n="feature5Title">Dễ dàng sử dụng</h3>
-        <p data-i18n="feature5Text">Các công cụ được bố trí trực quan, thuận tiện thao tác.</p>
-      </article>
-      <article class="feature-card">
-        <div class="feature-icon">⬡</div>
-        <h3 data-i18n="feature6Title">Dành cho Windows</h3>
-        <p data-i18n="feature6Text">Thiết kế hướng đến người dùng máy tính Windows.</p>
-      </article>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item">PUBG</span>
+      <span class="ticker-item">VALORANT</span>
+      <span class="ticker-item">FORTNITE</span>
+      <span class="ticker-item">ROBLOX</span>
+      <span class="ticker-item">DELTA FORCE</span>
+      <span class="ticker-item">CALL OF DUTY</span>
+      <span class="ticker-item">RAINBOW SIX SIEGE</span>
+      <span class="ticker-item">MARVEL RIVALS</span>
+      <span class="ticker-item">LDPLAYER</span>
+      <span class="ticker-item">BLUESTACKS</span>
+      <span class="ticker-item">GAMELOOP</span>
+      <span class="ticker-item">NOXPLAYER</span>
+      <span class="ticker-item">MUMU PLAYER</span>
+      <span class="ticker-item">MEMU PLAY</span>
     </div>
   </div>
 </section>
 
-<!-- 3 BƯỚC -->
-<section class="content-section steps-section" id="steps">
+<section class="content" id="features">
   <div class="container">
-    <div class="section-heading">
-      <div class="section-label" data-i18n="stepLabel">BẮT ĐẦU NGAY HÔM NAY</div>
-      <h2 data-i18n="stepTitle">Nâng tầm trải nghiệm PC chỉ trong 3 bước đơn giản</h2>
-      <p data-i18n="stepDescription">Bắt đầu hành trình chăm sóc và tối ưu máy tính cùng TTC PC OPTIMIZER.</p>
-    </div>
+    <div class="kicker" data-i18n="featureKicker">TỐI ƯU THÔNG MINH</div>
+    <h2 class="section-title" data-i18n="featureTitle">Tập trung vào hiệu suất bạn cần</h2>
+    <p class="section-desc" data-i18n="featureDesc">Các công cụ hỗ trợ quản lý tài nguyên và tinh chỉnh Windows để máy tính vận hành phù hợp hơn với nhu cầu sử dụng.</p>
 
-    <div class="steps-grid">
-      <article class="step-card">
-        <div class="step-number">01</div>
-        <h3 data-i18n="step1Title">Tải xuống</h3>
-        <p data-i18n="step1Text">Tải bộ cài TTC PC OPTIMIZER từ trang phát hành chính thức.</p>
-      </article>
-      <article class="step-card">
-        <div class="step-number">02</div>
-        <h3 data-i18n="step2Title">Cài đặt</h3>
-        <p data-i18n="step2Text">Thực hiện cài đặt và mở ứng dụng trên máy tính Windows.</p>
-      </article>
-      <article class="step-card">
-        <div class="step-number">03</div>
-        <h3 data-i18n="step3Title">Tối ưu PC</h3>
-        <p data-i18n="step3Text">Lựa chọn công cụ phù hợp và bắt đầu tối ưu hệ thống.</p>
-      </article>
-    </div>
-
-    <div class="steps-download">
-      <a class="main-button" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="downloadNow">TẢI XUỐNG NGAY →</a>
-      <p data-i18n="downloadNote">Tải phần mềm từ trang phát hành TTC PC OPTIMIZER.</p>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon">⚡</div><h3 data-i18n="f1t">Hỗ trợ tối ưu FPS</h3><p data-i18n="f1d">Giảm những tác vụ không cần thiết để ưu tiên tài nguyên cho trò chơi.</p></article>
+      <article class="feature-card"><div class="feature-icon">◉</div><h3 data-i18n="f2t">Tối ưu kết nối mạng</h3><p data-i18n="f2d">Hỗ trợ tinh chỉnh một số thiết lập mạng nhằm hướng đến kết nối ổn định hơn.</p></article>
+      <article class="feature-card"><div class="feature-icon">⌘</div><h3 data-i18n="f3t">Quản lý hệ thống</h3><p data-i18n="f3d">Tập trung các tùy chọn tinh chỉnh Windows trong một giao diện dễ sử dụng.</p></article>
+      <article class="feature-card"><div class="feature-icon">◈</div><h3 data-i18n="f4t">Giải phóng tài nguyên</h3><p data-i18n="f4d">Hỗ trợ kiểm soát ứng dụng và tiến trình nền phù hợp trước khi chơi game.</p></article>
+      <article class="feature-card"><div class="feature-icon">✦</div><h3 data-i18n="f5t">Dễ sử dụng</h3><p data-i18n="f5d">Bố cục trực quan, thao tác rõ ràng, phù hợp cả với người mới.</p></article>
+      <article class="feature-card"><div class="feature-icon">▣</div><h3 data-i18n="f6t">Dành cho Windows</h3><p data-i18n="f6d">Thiết kế hướng đến máy tính Windows và nhiều cấu hình phần cứng khác nhau.</p></article>
     </div>
   </div>
 </section>
 
-<!-- GAME -->
-<section class="content-section games-section" id="games">
+<section class="content steps" id="steps">
   <div class="container">
-    <div class="section-heading">
-      <div class="section-label" data-i18n="gameLabel">DÀNH CHO GAME THỦ</div>
-      <h2 data-i18n="gameTitle">Hỗ trợ tất cả các trò chơi</h2>
-      <p data-i18n="gameDescription">Khám phá những tựa game được cộng đồng quan tâm. TTC PC OPTIMIZER tập trung hỗ trợ tối ưu hệ thống Windows, không can thiệp vào máy chủ trò chơi.</p>
+    <div class="kicker" data-i18n="stepsKicker">BẮT ĐẦU ĐƠN GIẢN</div>
+    <h2 class="section-title" data-i18n="stepsTitle">Nâng tầm trải nghiệm chơi game chỉ trong 3 bước</h2>
+    <p class="section-desc" data-i18n="stepsDesc">Làm theo hướng dẫn cơ bản để bắt đầu sử dụng TTC PC OPTIMIZER trên máy tính Windows.</p>
+    <div class="step-grid">
+      <article class="step-card"><div class="step-number">01</div><h3 data-i18n="s1t">Tải phần mềm</h3><p data-i18n="s1d">Truy cập trang phát hành chính thức và tải phiên bản mới nhất.</p></article>
+      <article class="step-card"><div class="step-number">02</div><h3 data-i18n="s2t">Cài đặt và mở ứng dụng</h3><p data-i18n="s2d">Làm theo hướng dẫn cài đặt, sau đó mở TTC PC OPTIMIZER.</p></article>
+      <article class="step-card"><div class="step-number">03</div><h3 data-i18n="s3t">Chọn tác vụ tối ưu</h3><p data-i18n="s3d">Đọc mô tả từng tùy chọn và chỉ bật các thiết lập phù hợp với máy.</p></article>
     </div>
+    <div style="text-align:center;margin-top:30px">
+      <a class="btn primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="downloadAfterSteps">↓ TẢI XUỐNG NGAY</a>
+    </div>
+  </div>
+</section>
 
+<section class="content" id="games">
+  <div class="container">
+    <div class="kicker" data-i18n="gamesKicker">GAME & ANDROID EMULATOR</div>
+    <h2 class="section-title" data-i18n="gamesTitle">Hỗ trợ game và giả lập Android phổ biến</h2>
+    <p class="section-desc" data-i18n="gamesDesc">TTC PC OPTIMIZER hướng đến nhu cầu tối ưu máy tính khi chơi game PC hoặc chạy trò chơi Android qua giả lập.</p>
     <div class="games-grid">
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-1.Bgk-PhRG.png" alt="Fortnite" loading="lazy">
-        <div class="game-name">Fortnite</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-2.BDfpSoC6.png" alt="Fragpunk" loading="lazy">
-        <div class="game-name">Fragpunk</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-3.C_z0PxFu.png" alt="Roblox" loading="lazy">
-        <div class="game-name">Roblox</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-4.CcFmgmRP.png" alt="Rainbow Six Siege" loading="lazy">
-        <div class="game-name">Rainbow Six Siege</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-5.6CnjP23W.png" alt="Valorant" loading="lazy">
-        <div class="game-name">Valorant</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-6.BBQa4PzX.png" alt="Call of Duty" loading="lazy">
-        <div class="game-name">Call of Duty®</div>
-      </article>
-      <article class="game-card">
-        <img src="https://www.gearupbooster.com/res/cms/res/homepage/game-7.CIAtdmXv.png" alt="Marvel Rivals" loading="lazy">
-        <div class="game-name">Marvel Rivals</div>
-      </article>
+      <div class="game-card">PUBG</div>
+      <div class="game-card">VALORANT</div>
+      <div class="game-card">FORTNITE</div>
+      <div class="game-card">ROBLOX</div>
+      <div class="game-card">DELTA FORCE</div>
+      <div class="game-card">CALL OF DUTY</div>
+      <div class="game-card">RAINBOW SIX SIEGE</div>
+      <div class="game-card">MARVEL RIVALS</div>
+      <div class="game-card">LDPlayer<small>ANDROID EMULATOR</small></div>
+      <div class="game-card">BlueStacks<small>ANDROID EMULATOR</small></div>
+      <div class="game-card">GameLoop<small>ANDROID EMULATOR</small></div>
+      <div class="game-card">NoxPlayer<small>ANDROID EMULATOR</small></div>
+      <div class="game-card">MuMu Player<small>ANDROID EMULATOR</small></div>
+      <div class="game-card">MEmu Play<small>ANDROID EMULATOR</small></div>
     </div>
+  </div>
+</section>
 
-    <p class="game-disclaimer" data-i18n="gameNote">
-      Tên và hình ảnh trò chơi thuộc quyền sở hữu của các chủ sở hữu tương ứng. Đây là danh sách minh họa cho cộng đồng game thủ, không phải xác nhận hợp tác hoặc hỗ trợ chính thức từng trò chơi.
-    </p>
+<section class="content" style="padding-top:0">
+  <div class="container">
+    <div class="download-band">
+      <h2 data-i18n="ctaTitle">Sẵn sàng bứt phá hiệu suất?</h2>
+      <p data-i18n="ctaDesc">Tải TTC PC OPTIMIZER và khám phá các công cụ hỗ trợ tối ưu máy tính Windows.</p>
+      <a class="btn primary" href="https://github.com/thanhcong3048/ttc-pc-optimizer/releases" target="_blank" rel="noopener" data-i18n="ctaButton">↓ TẢI TTC PC OPTIMIZER</a>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <div>
-      <div class="footer-brand">TTC <span>PC OPTIMIZER</span></div>
-      <p class="footer-copy">© 2026 TTC PC OPTIMIZER. All rights reserved.</p>
-    </div>
-    <div class="footer-links">
-      <a href="#home" data-i18n="home">Trang chủ</a>
-      <a href="#features" data-i18n="features">Tính năng</a>
-      <a href="#steps" data-i18n="steps">Hướng dẫn</a>
-      <a href="#games" data-i18n="games">Trò chơi</a>
-    </div>
+    <div>© <span id="year"></span> TTC PC OPTIMIZER. All rights reserved.</div>
+    <div data-i18n="footerNote">Hiệu suất phụ thuộc cấu hình máy tính, trò chơi và điều kiện mạng thực tế.</div>
   </div>
 </footer>
 
 <script>
 const translations = {
-  vi: {
-    home:"Trang chủ",features:"Tính năng",steps:"Hướng dẫn",games:"Trò chơi",
-    download:"TẢI NGAY",eyebrow:"GIẢI PHÁP TỐI ƯU PC",
-    headline1:"BỨT PHÁ HIỆU SUẤT",headline2:"THỐNG TRỊ MỌI CUỘC CHƠI",
-    description:"Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng TTC PC OPTIMIZER.",
-    benefit1:"Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.",
-    benefit2:"Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.",
-    benefit3:"Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.",
-    downloadFree:"TẢI XUỐNG MIỄN PHÍ",learnMore:"KHÁM PHÁ TÍNH NĂNG",
-    heroNote:"Dành cho máy tính Windows • Giao diện tiếng Việt",
-    tickerTitle:"THẾ GIỚI GAME CỦA BẠN",
-    featureLabel:"SỨC MẠNH TỐI ƯU",
-    featureTitle:"Tối ưu thông minh. Trải nghiệm khác biệt.",
-    featureDescription:"Những công cụ thiết thực giúp bạn quản lý và chăm sóc máy tính Windows thuận tiện hơn.",
-    feature1Title:"Hỗ trợ tăng FPS",feature1Text:"Hỗ trợ tinh chỉnh hệ thống để cải thiện trải nghiệm chơi game tùy cấu hình máy.",
-    feature2Title:"Tối ưu kết nối",feature2Text:"Hỗ trợ kiểm tra và tối ưu một số thiết lập mạng trên Windows.",
-    feature3Title:"Quản lý hệ thống",feature3Text:"Theo dõi và quản lý những thành phần quan trọng trên máy tính.",
-    feature4Title:"Giải phóng tài nguyên",feature4Text:"Hỗ trợ giảm bớt những tác vụ nền không cần thiết.",
-    feature5Title:"Dễ dàng sử dụng",feature5Text:"Các công cụ được bố trí trực quan, thuận tiện thao tác.",
-    feature6Title:"Dành cho Windows",feature6Text:"Thiết kế hướng đến người dùng máy tính Windows.",
-    stepLabel:"BẮT ĐẦU NGAY HÔM NAY",
-    stepTitle:"Nâng tầm trải nghiệm PC chỉ trong 3 bước đơn giản",
-    stepDescription:"Bắt đầu hành trình chăm sóc và tối ưu máy tính cùng TTC PC OPTIMIZER.",
-    step1Title:"Tải xuống",step1Text:"Tải bộ cài TTC PC OPTIMIZER từ trang phát hành chính thức.",
-    step2Title:"Cài đặt",step2Text:"Thực hiện cài đặt và mở ứng dụng trên máy tính Windows.",
-    step3Title:"Tối ưu PC",step3Text:"Lựa chọn công cụ phù hợp và bắt đầu tối ưu hệ thống.",
-    downloadNow:"TẢI XUỐNG NGAY →",downloadNote:"Tải phần mềm từ trang phát hành TTC PC OPTIMIZER.",
-    gameLabel:"DÀNH CHO GAME THỦ",gameTitle:"Hỗ trợ tất cả các trò chơi",
-    gameDescription:"Khám phá những tựa game được cộng đồng quan tâm. TTC PC OPTIMIZER tập trung hỗ trợ tối ưu hệ thống Windows, không can thiệp vào máy chủ trò chơi.",
-    gameNote:"Tên và hình ảnh trò chơi thuộc quyền sở hữu của các chủ sở hữu tương ứng. Đây là danh sách minh họa cho cộng đồng game thủ, không phải xác nhận hợp tác hoặc hỗ trợ chính thức từng trò chơi."
-  },
-  en: {
-    home:"Home",features:"Features",steps:"How it works",games:"Games",
-    download:"DOWNLOAD",eyebrow:"PC OPTIMIZATION SOLUTION",
-    headline1:"UNLEASH YOUR PC",headline2:"ELEVATE EVERY GAME",
-    description:"Free up resources, reduce system load and elevate your gaming experience with TTC PC OPTIMIZER.",
-    benefit1:"FPS optimization assistance for a smoother gaming experience.",
-    benefit2:"Network settings optimization aimed at more stable connections.",
-    benefit3:"Reduce unnecessary background tasks and free up PC resources.",
-    downloadFree:"DOWNLOAD FOR FREE",learnMore:"EXPLORE FEATURES",
-    heroNote:"For Windows PCs • Multilingual interface",
-    tickerTitle:"YOUR GAMING WORLD",
-    featureLabel:"OPTIMIZATION POWER",
-    featureTitle:"Smarter optimization. A better experience.",
-    featureDescription:"Practical tools to help you manage and maintain your Windows PC.",
-    feature1Title:"FPS assistance",feature1Text:"System adjustments designed to help improve gaming experience depending on your PC.",
-    feature2Title:"Network optimization",feature2Text:"Check and optimize selected Windows network settings.",
-    feature3Title:"System management",feature3Text:"Monitor and manage important components of your PC.",
-    feature4Title:"Free up resources",feature4Text:"Help reduce unnecessary background tasks.",
-    feature5Title:"Easy to use",feature5Text:"Intuitive tools and a straightforward interface.",
-    feature6Title:"Made for Windows",feature6Text:"Designed for Windows computer users.",
-    stepLabel:"GET STARTED TODAY",
-    stepTitle:"Elevate your PC experience in 3 simple steps",
-    stepDescription:"Start maintaining and optimizing your PC with TTC PC OPTIMIZER.",
-    step1Title:"Download",step1Text:"Download TTC PC OPTIMIZER from the official release page.",
-    step2Title:"Install",step2Text:"Install and launch the application on your Windows PC.",
-    step3Title:"Optimize",step3Text:"Choose the right tools and start optimizing your system.",
-    downloadNow:"DOWNLOAD NOW →",downloadNote:"Get the software from the TTC PC OPTIMIZER release page.",
-    gameLabel:"FOR GAMERS",gameTitle:"For your favorite games",
-    gameDescription:"Discover games popular with the community. TTC PC OPTIMIZER focuses on Windows system optimization and does not modify game servers.",
-    gameNote:"Game names and images belong to their respective owners. This is an illustrative gaming list and does not imply official partnership or game-specific support."
-  },
-  zh: {
-    home:"首页",features:"功能",steps:"使用指南",games:"游戏",
-    download:"立即下载",eyebrow:"电脑优化解决方案",
-    headline1:"释放电脑性能",headline2:"畅享每一场游戏",
-    description:"释放系统资源，减轻系统负担，使用 TTC PC OPTIMIZER 提升游戏体验。",
-    benefit1:"提供 FPS 优化辅助，改善游戏体验。",
-    benefit2:"优化网络设置，帮助提升连接稳定性。",
-    benefit3:"减少不必要的后台任务，释放电脑资源。",
-    downloadFree:"免费下载",learnMore:"了解功能",heroNote:"适用于 Windows 电脑",
-    tickerTitle:"你的游戏世界",
-    featureLabel:"优化实力",featureTitle:"智能优化，体验升级。",
-    featureDescription:"实用工具帮助您更轻松地管理和维护 Windows 电脑。",
-    feature1Title:"FPS 优化辅助",feature1Text:"根据电脑配置调整系统，帮助改善游戏体验。",
-    feature2Title:"网络优化",feature2Text:"检查并优化部分 Windows 网络设置。",
-    feature3Title:"系统管理",feature3Text:"监控和管理电脑的重要组件。",
-    feature4Title:"释放资源",feature4Text:"帮助减少不必要的后台任务。",
-    feature5Title:"简单易用",feature5Text:"直观的工具布局，操作更加方便。",
-    feature6Title:"专为 Windows 设计",feature6Text:"面向 Windows 电脑用户。",
-    stepLabel:"立即开始",stepTitle:"只需三个简单步骤，提升电脑体验",
-    stepDescription:"使用 TTC PC OPTIMIZER 开始维护和优化您的电脑。",
-    step1Title:"下载",step1Text:"从官方发布页面下载软件。",
-    step2Title:"安装",step2Text:"在 Windows 电脑上安装并启动应用。",
-    step3Title:"优化电脑",step3Text:"选择合适的工具并开始优化系统。",
-    downloadNow:"立即下载 →",downloadNote:"从 TTC PC OPTIMIZER 发布页面获取软件。",
-    gameLabel:"为玩家打造",gameTitle:"为你喜爱的游戏而设计",
-    gameDescription:"TTC PC OPTIMIZER 专注于 Windows 系统优化，不会修改游戏服务器。",
-    gameNote:"游戏名称和图片归各自所有者所有。此列表仅供展示，不代表官方合作或对特定游戏的支持。"
-  },
-  ja: {
-    home:"ホーム",features:"機能",steps:"使い方",games:"ゲーム",
-    download:"ダウンロード",eyebrow:"PC最適化ソリューション",
-    headline1:"PCの性能を解き放つ",headline2:"ゲーム体験をさらに高める",
-    description:"システムリソースを解放し、負荷を軽減。TTC PC OPTIMIZERでゲーム体験を向上させましょう。",
-    benefit1:"FPS最適化をサポートし、ゲーム体験の改善を目指します。",
-    benefit2:"ネットワーク設定を最適化し、接続の安定性をサポート。",
-    benefit3:"不要なバックグラウンドタスクを減らし、PCリソースを解放。",
-    downloadFree:"無料ダウンロード",learnMore:"機能を見る",heroNote:"Windows PC向け",
-    tickerTitle:"あなたのゲームの世界",
-    featureLabel:"最適化の力",featureTitle:"スマートな最適化。より良い体験。",
-    featureDescription:"Windows PCの管理とメンテナンスをサポートする便利なツール。",
-    feature1Title:"FPS最適化サポート",feature1Text:"PC環境に応じたシステム調整をサポートします。",
-    feature2Title:"ネットワーク最適化",feature2Text:"一部のWindowsネットワーク設定を確認・最適化します。",
-    feature3Title:"システム管理",feature3Text:"PCの重要なコンポーネントを管理します。",
-    feature4Title:"リソース解放",feature4Text:"不要なバックグラウンドタスクの削減をサポート。",
-    feature5Title:"簡単操作",feature5Text:"直感的で使いやすいインターフェース。",
-    feature6Title:"Windows向け",feature6Text:"Windows PCユーザー向けに設計。",
-    stepLabel:"今すぐ始めよう",stepTitle:"3つの簡単なステップでPC体験を向上",
-    stepDescription:"TTC PC OPTIMIZERでPCのメンテナンスと最適化を始めましょう。",
-    step1Title:"ダウンロード",step1Text:"公式リリースページからダウンロード。",
-    step2Title:"インストール",step2Text:"Windows PCにインストールして起動。",
-    step3Title:"PCを最適化",step3Text:"適切なツールを選び、システムを最適化。",
-    downloadNow:"今すぐダウンロード →",downloadNote:"公式リリースページから入手できます。",
-    gameLabel:"ゲーマー向け",gameTitle:"お気に入りのゲームとともに",
-    gameDescription:"Windowsシステムの最適化に重点を置き、ゲームサーバーには変更を加えません。",
-    gameNote:"ゲーム名と画像の権利は各所有者に帰属します。公式提携や個別ゲームの対応を示すものではありません。"
-  },
-  ko: {
-    home:"홈",features:"기능",steps:"사용 방법",games:"게임",
-    download:"다운로드",eyebrow:"PC 최적화 솔루션",
-    headline1:"PC 성능을 깨우다",headline2:"모든 게임을 더 높게",
-    description:"시스템 리소스를 확보하고 부하를 줄여 TTC PC OPTIMIZER와 함께 게임 경험을 향상하세요.",
-    benefit1:"FPS 최적화를 지원하여 게임 경험 개선을 돕습니다.",
-    benefit2:"네트워크 설정 최적화로 연결 안정성을 지원합니다.",
-    benefit3:"불필요한 백그라운드 작업을 줄이고 PC 리소스를 확보합니다.",
-    downloadFree:"무료 다운로드",learnMore:"기능 살펴보기",heroNote:"Windows PC용",
-    tickerTitle:"당신의 게임 세계",
-    featureLabel:"최적화의 힘",featureTitle:"스마트한 최적화. 더 나은 경험.",
-    featureDescription:"Windows PC 관리와 유지에 도움을 주는 실용적인 도구입니다.",
-    feature1Title:"FPS 최적화 지원",feature1Text:"PC 환경에 맞는 시스템 조정을 지원합니다.",
-    feature2Title:"네트워크 최적화",feature2Text:"일부 Windows 네트워크 설정을 확인하고 최적화합니다.",
-    feature3Title:"시스템 관리",feature3Text:"PC의 주요 구성 요소를 관리합니다.",
-    feature4Title:"리소스 확보",feature4Text:"불필요한 백그라운드 작업을 줄이는 데 도움을 줍니다.",
-    feature5Title:"간편한 사용",feature5Text:"직관적인 도구와 편리한 인터페이스.",
-    feature6Title:"Windows용",feature6Text:"Windows PC 사용자를 위해 설계되었습니다.",
-    stepLabel:"지금 시작하기",stepTitle:"간단한 3단계로 PC 경험을 높이세요",
-    stepDescription:"TTC PC OPTIMIZER로 PC 관리와 최적화를 시작하세요.",
-    step1Title:"다운로드",step1Text:"공식 릴리스 페이지에서 다운로드하세요.",
-    step2Title:"설치",step2Text:"Windows PC에 설치하고 실행하세요.",
-    step3Title:"PC 최적화",step3Text:"적절한 도구를 선택하고 시스템을 최적화하세요.",
-    downloadNow:"지금 다운로드 →",downloadNote:"TTC PC OPTIMIZER 릴리스 페이지에서 다운로드하세요.",
-    gameLabel:"게이머를 위해",gameTitle:"좋아하는 게임과 함께",
-    gameDescription:"Windows 시스템 최적화에 집중하며 게임 서버를 변경하지 않습니다.",
-    gameNote:"게임 이름과 이미지는 각 소유자의 권리입니다. 공식 제휴 또는 개별 게임 지원을 의미하지 않습니다."
-  },
-  th: {
-    home:"หน้าแรก",features:"คุณสมบัติ",steps:"วิธีใช้งาน",games:"เกม",
-    download:"ดาวน์โหลด",eyebrow:"โซลูชันเพิ่มประสิทธิภาพ PC",
-    headline1:"ปลดปล่อยพลัง PC",headline2:"ยกระดับทุกเกม",
-    description:"เพิ่มทรัพยากร ลดภาระระบบ และยกระดับประสบการณ์การเล่นเกมด้วย TTC PC OPTIMIZER",
-    benefit1:"ช่วยปรับแต่ง FPS เพื่อประสบการณ์การเล่นเกมที่ดีขึ้น",
-    benefit2:"ปรับการตั้งค่าเครือข่ายเพื่อช่วยให้การเชื่อมต่อเสถียรขึ้น",
-    benefit3:"ลดงานเบื้องหลังที่ไม่จำเป็นและเพิ่มทรัพยากร PC",
-    downloadFree:"ดาวน์โหลดฟรี",learnMore:"ดูคุณสมบัติ",heroNote:"สำหรับคอมพิวเตอร์ Windows",
-    tickerTitle:"โลกแห่งเกมของคุณ",
-    featureLabel:"พลังแห่งการปรับแต่ง",featureTitle:"ปรับแต่งอย่างชาญฉลาด ประสบการณ์ที่ดีกว่า",
-    featureDescription:"เครื่องมือที่ช่วยจัดการและดูแลคอมพิวเตอร์ Windows",
-    feature1Title:"ช่วยปรับ FPS",feature1Text:"ช่วยปรับระบบตามสเปก PC เพื่อประสบการณ์เล่นเกมที่ดีขึ้น",
-    feature2Title:"ปรับเครือข่าย",feature2Text:"ตรวจสอบและปรับการตั้งค่าเครือข่าย Windows บางส่วน",
-    feature3Title:"จัดการระบบ",feature3Text:"จัดการส่วนประกอบสำคัญของคอมพิวเตอร์",
-    feature4Title:"เพิ่มทรัพยากร",feature4Text:"ช่วยลดงานเบื้องหลังที่ไม่จำเป็น",
-    feature5Title:"ใช้งานง่าย",feature5Text:"เครื่องมือที่เข้าใจง่ายและใช้งานสะดวก",
-    feature6Title:"สำหรับ Windows",feature6Text:"ออกแบบมาสำหรับผู้ใช้คอมพิวเตอร์ Windows",
-    stepLabel:"เริ่มต้นวันนี้",stepTitle:"ยกระดับประสบการณ์ PC ใน 3 ขั้นตอน",
-    stepDescription:"เริ่มดูแลและปรับแต่ง PC ด้วย TTC PC OPTIMIZER",
-    step1Title:"ดาวน์โหลด",step1Text:"ดาวน์โหลดจากหน้ารุ่นเผยแพร่อย่างเป็นทางการ",
-    step2Title:"ติดตั้ง",step2Text:"ติดตั้งและเปิดแอปบนคอมพิวเตอร์ Windows",
-    step3Title:"ปรับแต่ง PC",step3Text:"เลือกเครื่องมือที่เหมาะสมและเริ่มปรับแต่งระบบ",
-    downloadNow:"ดาวน์โหลดเลย →",downloadNote:"ดาวน์โหลดจากหน้าเผยแพร่ TTC PC OPTIMIZER",
-    gameLabel:"สำหรับเกมเมอร์",gameTitle:"เพื่อเกมที่คุณชื่นชอบ",
-    gameDescription:"เน้นการปรับแต่งระบบ Windows และไม่แก้ไขเซิร์ฟเวอร์เกม",
-    gameNote:"ชื่อและภาพเกมเป็นสิทธิ์ของเจ้าของแต่ละราย รายการนี้ไม่ได้ยืนยันความร่วมมือหรือการรองรับเกมอย่างเป็นทางการ"
-  },
-  fr: {
-    home:"Accueil",features:"Fonctionnalités",steps:"Guide",games:"Jeux",
-    download:"TÉLÉCHARGER",eyebrow:"SOLUTION D'OPTIMISATION PC",
-    headline1:"LIBÉREZ LA PUISSANCE",headline2:"ÉLEVEZ CHAQUE PARTIE",
-    description:"Libérez des ressources, réduisez la charge du système et améliorez votre expérience de jeu avec TTC PC OPTIMIZER.",
-    benefit1:"Aide à optimiser les FPS pour une meilleure expérience de jeu.",
-    benefit2:"Optimisation des paramètres réseau pour une connexion plus stable.",
-    benefit3:"Réduisez les tâches inutiles en arrière-plan et libérez des ressources.",
-    downloadFree:"TÉLÉCHARGER GRATUITEMENT",learnMore:"DÉCOUVRIR LES FONCTIONNALITÉS",heroNote:"Pour PC Windows",
-    tickerTitle:"VOTRE UNIVERS DE JEU",
-    featureLabel:"PUISSANCE D'OPTIMISATION",featureTitle:"Une optimisation intelligente. Une meilleure expérience.",
-    featureDescription:"Des outils pratiques pour gérer et entretenir votre PC Windows.",
-    feature1Title:"Aide à l'optimisation FPS",feature1Text:"Ajustements système selon votre configuration pour améliorer l'expérience.",
-    feature2Title:"Optimisation réseau",feature2Text:"Vérifiez et optimisez certains paramètres réseau Windows.",
-    feature3Title:"Gestion du système",feature3Text:"Gérez les composants importants de votre PC.",
-    feature4Title:"Libérer des ressources",feature4Text:"Aide à réduire les tâches inutiles en arrière-plan.",
-    feature5Title:"Facile à utiliser",feature5Text:"Des outils intuitifs et simples à utiliser.",
-    feature6Title:"Pour Windows",feature6Text:"Conçu pour les utilisateurs de PC Windows.",
-    stepLabel:"COMMENCEZ AUJOURD'HUI",stepTitle:"Améliorez votre PC en 3 étapes simples",
-    stepDescription:"Commencez à entretenir et optimiser votre PC avec TTC PC OPTIMIZER.",
-    step1Title:"Télécharger",step1Text:"Téléchargez depuis la page officielle des versions.",
-    step2Title:"Installer",step2Text:"Installez et lancez l'application sur Windows.",
-    step3Title:"Optimiser le PC",step3Text:"Choisissez les outils adaptés et optimisez votre système.",
-    downloadNow:"TÉLÉCHARGER →",downloadNote:"Téléchargez depuis la page officielle TTC PC OPTIMIZER.",
-    gameLabel:"POUR LES JOUEURS",gameTitle:"Pour vos jeux préférés",
-    gameDescription:"TTC PC OPTIMIZER se concentre sur l'optimisation de Windows et ne modifie pas les serveurs de jeux.",
-    gameNote:"Les noms et images des jeux appartiennent à leurs propriétaires. Cette liste n'implique aucun partenariat officiel ni compatibilité spécifique."
-  },
-  de: {
-    home:"Startseite",features:"Funktionen",steps:"Anleitung",games:"Spiele",
-    download:"DOWNLOAD",eyebrow:"PC-OPTIMIERUNGSLÖSUNG",
-    headline1:"ENTFESSELE DEINEN PC",headline2:"HEBE JEDES SPIEL AUF EIN NEUES LEVEL",
-    description:"Gib Ressourcen frei, reduziere die Systemlast und verbessere dein Spielerlebnis mit TTC PC OPTIMIZER.",
-    benefit1:"Unterstützt FPS-Optimierungen für ein besseres Spielerlebnis.",
-    benefit2:"Optimiert Netzwerkeinstellungen für stabilere Verbindungen.",
-    benefit3:"Reduziert unnötige Hintergrundaufgaben und gibt PC-Ressourcen frei.",
-    downloadFree:"KOSTENLOS HERUNTERLADEN",learnMore:"FUNKTIONEN ENTDECKEN",heroNote:"Für Windows-PCs",
-    tickerTitle:"DEINE GAMING-WELT",
-    featureLabel:"OPTIMIERUNGSPOWER",featureTitle:"Intelligente Optimierung. Besseres Erlebnis.",
-    featureDescription:"Praktische Werkzeuge zur Verwaltung und Pflege deines Windows-PCs.",
-    feature1Title:"FPS-Unterstützung",feature1Text:"Systemanpassungen passend zu deinem PC zur Verbesserung des Spielerlebnisses.",
-    feature2Title:"Netzwerkoptimierung",feature2Text:"Ausgewählte Windows-Netzwerkeinstellungen prüfen und optimieren.",
-    feature3Title:"Systemverwaltung",feature3Text:"Wichtige Komponenten deines PCs verwalten.",
-    feature4Title:"Ressourcen freigeben",feature4Text:"Hilft, unnötige Hintergrundaufgaben zu reduzieren.",
-    feature5Title:"Einfach zu bedienen",feature5Text:"Intuitive Werkzeuge und eine übersichtliche Oberfläche.",
-    feature6Title:"Für Windows",feature6Text:"Entwickelt für Windows-PC-Nutzer.",
-    stepLabel:"JETZT STARTEN",stepTitle:"Verbessere dein PC-Erlebnis in 3 einfachen Schritten",
-    stepDescription:"Beginne mit TTC PC OPTIMIZER, deinen PC zu pflegen und zu optimieren.",
-    step1Title:"Herunterladen",step1Text:"Lade die Software von der offiziellen Release-Seite herunter.",
-    step2Title:"Installieren",step2Text:"Installiere und starte die Anwendung unter Windows.",
-    step3Title:"PC optimieren",step3Text:"Wähle passende Werkzeuge und optimiere dein System.",
-    downloadNow:"JETZT HERUNTERLADEN →",downloadNote:"Software auf der TTC PC OPTIMIZER Release-Seite.",
-    gameLabel:"FÜR GAMER",gameTitle:"Für deine Lieblingsspiele",
-    gameDescription:"TTC PC OPTIMIZER konzentriert sich auf Windows-Systemoptimierung und verändert keine Spielserver.",
-    gameNote:"Spielnamen und Bilder gehören den jeweiligen Eigentümern. Diese Liste bedeutet keine offizielle Partnerschaft oder spezielle Spielunterstützung."
-  },
-  es: {
-    home:"Inicio",features:"Funciones",steps:"Guía",games:"Juegos",
-    download:"DESCARGAR",eyebrow:"SOLUCIÓN DE OPTIMIZACIÓN DE PC",
-    headline1:"LIBERA EL PODER DE TU PC",headline2:"ELEVA CADA PARTIDA",
-    description:"Libera recursos, reduce la carga del sistema y mejora tu experiencia de juego con TTC PC OPTIMIZER.",
-    benefit1:"Ayuda a optimizar los FPS para mejorar la experiencia de juego.",
-    benefit2:"Optimiza los ajustes de red para conexiones más estables.",
-    benefit3:"Reduce tareas innecesarias en segundo plano y libera recursos.",
-    downloadFree:"DESCARGAR GRATIS",learnMore:"DESCUBRIR FUNCIONES",heroNote:"Para PC con Windows",
-    tickerTitle:"TU MUNDO DE JUEGOS",
-    featureLabel:"POTENCIA DE OPTIMIZACIÓN",featureTitle:"Optimización inteligente. Mejor experiencia.",
-    featureDescription:"Herramientas prácticas para administrar y mantener tu PC con Windows.",
-    feature1Title:"Ayuda con FPS",feature1Text:"Ajustes del sistema según tu PC para ayudar a mejorar la experiencia.",
-    feature2Title:"Optimización de red",feature2Text:"Comprueba y optimiza algunos ajustes de red de Windows.",
-    feature3Title:"Gestión del sistema",feature3Text:"Administra componentes importantes de tu PC.",
-    feature4Title:"Liberar recursos",feature4Text:"Ayuda a reducir tareas innecesarias en segundo plano.",
-    feature5Title:"Fácil de usar",feature5Text:"Herramientas intuitivas y una interfaz sencilla.",
-    feature6Title:"Para Windows",feature6Text:"Diseñado para usuarios de PC con Windows.",
-    stepLabel:"EMPIEZA HOY",stepTitle:"Mejora tu PC en solo 3 sencillos pasos",
-    stepDescription:"Empieza a cuidar y optimizar tu PC con TTC PC OPTIMIZER.",
-    step1Title:"Descargar",step1Text:"Descarga desde la página oficial de versiones.",
-    step2Title:"Instalar",step2Text:"Instala y abre la aplicación en Windows.",
-    step3Title:"Optimizar PC",step3Text:"Elige las herramientas adecuadas y optimiza el sistema.",
-    downloadNow:"DESCARGAR AHORA →",downloadNote:"Descarga desde la página de TTC PC OPTIMIZER.",
-    gameLabel:"PARA JUGADORES",gameTitle:"Para tus juegos favoritos",
-    gameDescription:"TTC PC OPTIMIZER se centra en optimizar Windows y no modifica los servidores de los juegos.",
-    gameNote:"Los nombres e imágenes pertenecen a sus respectivos propietarios. Esta lista no implica asociación oficial ni compatibilidad específica."
-  },
-  ru: {
-    home:"Главная",features:"Возможности",steps:"Инструкция",games:"Игры",
-    download:"СКАЧАТЬ",eyebrow:"РЕШЕНИЕ ДЛЯ ОПТИМИЗАЦИИ ПК",
-    headline1:"РАСКРОЙТЕ ПОТЕНЦИАЛ ПК",headline2:"ВЫХОДИТЕ НА НОВЫЙ УРОВЕНЬ",
-    description:"Освободите ресурсы, снизьте нагрузку на систему и улучшите игровой опыт с TTC PC OPTIMIZER.",
-    benefit1:"Помощь в оптимизации FPS для улучшения игрового процесса.",
-    benefit2:"Оптимизация сетевых настроек для более стабильного соединения.",
-    benefit3:"Сокращение ненужных фоновых задач и освобождение ресурсов ПК.",
-    downloadFree:"СКАЧАТЬ БЕСПЛАТНО",learnMore:"УЗНАТЬ О ВОЗМОЖНОСТЯХ",heroNote:"Для компьютеров Windows",
-    tickerTitle:"ВАШ ИГРОВОЙ МИР",
-    featureLabel:"СИЛА ОПТИМИЗАЦИИ",featureTitle:"Умная оптимизация. Лучший опыт.",
-    featureDescription:"Практичные инструменты для управления и обслуживания ПК с Windows.",
-    feature1Title:"Помощь с FPS",feature1Text:"Настройка системы с учетом конфигурации ПК для улучшения игрового опыта.",
-    feature2Title:"Оптимизация сети",feature2Text:"Проверка и оптимизация некоторых сетевых настроек Windows.",
-    feature3Title:"Управление системой",feature3Text:"Управление важными компонентами компьютера.",
-    feature4Title:"Освобождение ресурсов",feature4Text:"Помогает сократить ненужные фоновые задачи.",
-    feature5Title:"Простота использования",feature5Text:"Интуитивно понятные инструменты и интерфейс.",
-    feature6Title:"Для Windows",feature6Text:"Разработано для пользователей ПК с Windows.",
-    stepLabel:"НАЧНИТЕ СЕГОДНЯ",stepTitle:"Улучшите работу ПК за 3 простых шага",
-    stepDescription:"Начните обслуживание и оптимизацию ПК с TTC PC OPTIMIZER.",
-    step1Title:"Скачать",step1Text:"Загрузите программу с официальной страницы релизов.",
-    step2Title:"Установить",step2Text:"Установите и запустите приложение на Windows.",
-    step3Title:"Оптимизировать ПК",step3Text:"Выберите подходящие инструменты и оптимизируйте систему.",
-    downloadNow:"СКАЧАТЬ СЕЙЧАС →",downloadNote:"Загрузите программу со страницы TTC PC OPTIMIZER.",
-    gameLabel:"ДЛЯ ИГРОКОВ",gameTitle:"Для ваших любимых игр",
-    gameDescription:"TTC PC OPTIMIZER сосредоточен на оптимизации Windows и не изменяет игровые серверы.",
-    gameNote:"Названия и изображения игр принадлежат их владельцам. Список не означает официальное партнерство или поддержку конкретных игр."
-  }
+vi:{
+navHome:"Trang chủ",navFeatures:"Tính năng",navSteps:"Hướng dẫn",navGames:"Game & giả lập",
+eyebrow:"GIẢI PHÁP TỐI ƯU PC",heroTitle1:"BỨT PHÁ HIỆU SUẤT",heroTitle2:"THỐNG TRỊ MỌI CUỘC CHƠI",
+heroDesc:"Giải phóng tài nguyên, giảm gánh nặng hệ thống và nâng tầm trải nghiệm chơi game cùng TTC PC OPTIMIZER.",
+benefit1:"Hỗ trợ tối ưu FPS, cải thiện độ ổn định khi chơi game.",benefit2:"Tối ưu kết nối mạng, hướng đến ping thấp và ổn định hơn.",benefit3:"Giảm tác vụ nền không cần thiết, giải phóng tài nguyên PC.",
+downloadFree:"↓ TẢI XUỐNG MIỄN PHÍ",explore:"▶ KHÁM PHÁ TÍNH NĂNG",windowsNote:"⊞ Dành cho máy tính Windows • Giao diện tiếng Việt",
+featureKicker:"TỐI ƯU THÔNG MINH",featureTitle:"Tập trung vào hiệu suất bạn cần",featureDesc:"Các công cụ hỗ trợ quản lý tài nguyên và tinh chỉnh Windows để máy tính vận hành phù hợp hơn với nhu cầu sử dụng.",
+f1t:"Hỗ trợ tối ưu FPS",f1d:"Giảm những tác vụ không cần thiết để ưu tiên tài nguyên cho trò chơi.",f2t:"Tối ưu kết nối mạng",f2d:"Hỗ trợ tinh chỉnh một số thiết lập mạng nhằm hướng đến kết nối ổn định hơn.",f3t:"Quản lý hệ thống",f3d:"Tập trung các tùy chọn tinh chỉnh Windows trong một giao diện dễ sử dụng.",f4t:"Giải phóng tài nguyên",f4d:"Hỗ trợ kiểm soát ứng dụng và tiến trình nền phù hợp trước khi chơi game.",f5t:"Dễ sử dụng",f5d:"Bố cục trực quan, thao tác rõ ràng, phù hợp cả với người mới.",f6t:"Dành cho Windows",f6d:"Thiết kế hướng đến máy tính Windows và nhiều cấu hình phần cứng khác nhau.",
+stepsKicker:"BẮT ĐẦU ĐƠN GIẢN",stepsTitle:"Nâng tầm trải nghiệm chơi game chỉ trong 3 bước",stepsDesc:"Làm theo hướng dẫn cơ bản để bắt đầu sử dụng TTC PC OPTIMIZER trên máy tính Windows.",
+s1t:"Tải phần mềm",s1d:"Truy cập trang phát hành chính thức và tải phiên bản mới nhất.",s2t:"Cài đặt và mở ứng dụng",s2d:"Làm theo hướng dẫn cài đặt, sau đó mở TTC PC OPTIMIZER.",s3t:"Chọn tác vụ tối ưu",s3d:"Đọc mô tả từng tùy chọn và chỉ bật các thiết lập phù hợp với máy.",downloadAfterSteps:"↓ TẢI XUỐNG NGAY",
+gamesKicker:"GAME & ANDROID EMULATOR",gamesTitle:"Hỗ trợ game và giả lập Android phổ biến",gamesDesc:"TTC PC OPTIMIZER hướng đến nhu cầu tối ưu máy tính khi chơi game PC hoặc chạy trò chơi Android qua giả lập.",
+ctaTitle:"Sẵn sàng bứt phá hiệu suất?",ctaDesc:"Tải TTC PC OPTIMIZER và khám phá các công cụ hỗ trợ tối ưu máy tính Windows.",ctaButton:"↓ TẢI TTC PC OPTIMIZER",
+footerNote:"Hiệu suất phụ thuộc cấu hình máy tính, trò chơi và điều kiện mạng thực tế."
+},
+en:{
+navHome:"Home",navFeatures:"Features",navSteps:"Guide",navGames:"Games & emulators",
+eyebrow:"PC OPTIMIZATION SOLUTION",heroTitle1:"UNLOCK YOUR PC'S POWER",heroTitle2:"LEVEL UP EVERY GAME",
+heroDesc:"Free up resources, reduce system overhead and improve your gaming experience with TTC PC OPTIMIZER.",
+benefit1:"FPS optimization support and improved gameplay stability.",benefit2:"Network tuning aimed at lower, more stable ping.",benefit3:"Reduce unnecessary background tasks and free up PC resources.",
+downloadFree:"↓ DOWNLOAD FREE",explore:"▶ EXPLORE FEATURES",windowsNote:"⊞ For Windows PCs • Vietnamese interface",
+featureKicker:"SMART OPTIMIZATION",featureTitle:"Focus on the performance you need",featureDesc:"Tools to help manage resources and tune Windows for your needs.",
+f1t:"FPS optimization support",f1d:"Reduce unnecessary tasks to prioritize resources for games.",f2t:"Network optimization",f2d:"Tune selected network settings for a more stable connection.",f3t:"System management",f3d:"Windows tuning options in one easy-to-use interface.",f4t:"Free up resources",f4d:"Manage suitable background apps and processes before gaming.",f5t:"Easy to use",f5d:"A clear layout and simple controls for new users.",f6t:"Made for Windows",f6d:"Designed for Windows PCs with different hardware configurations.",
+stepsKicker:"GET STARTED",stepsTitle:"Improve your gaming experience in 3 steps",stepsDesc:"Follow these steps to start using TTC PC OPTIMIZER on Windows.",
+s1t:"Download",s1d:"Visit the official release page and download the latest version.",s2t:"Install and open",s2d:"Follow the installation instructions, then launch the app.",s3t:"Choose optimizations",s3d:"Review each option and enable settings suitable for your PC.",downloadAfterSteps:"↓ DOWNLOAD NOW",
+gamesKicker:"GAMES & ANDROID EMULATORS",gamesTitle:"Popular games and Android emulators",gamesDesc:"For PC gaming and Android games running through emulators.",
+ctaTitle:"Ready to boost your PC experience?",ctaDesc:"Download TTC PC OPTIMIZER and explore tools for Windows.",ctaButton:"↓ DOWNLOAD TTC PC OPTIMIZER",footerNote:"Performance depends on your PC, game and real-world network conditions."
+},
+zh:{
+navHome:"首页",navFeatures:"功能",navSteps:"使用指南",navGames:"游戏与模拟器",
+eyebrow:"电脑优化方案",heroTitle1:"释放电脑性能",heroTitle2:"畅玩每一款游戏",
+heroDesc:"释放资源、减轻系统负担，使用 TTC PC OPTIMIZER 改善游戏体验。",
+benefit1:"支持 FPS 优化，帮助改善游戏稳定性。",benefit2:"优化网络设置，致力于降低并稳定延迟。",benefit3:"减少不必要的后台任务，释放电脑资源。",
+downloadFree:"↓ 免费下载",explore:"▶ 探索功能",windowsNote:"⊞ 适用于 Windows 电脑",
+featureKicker:"智能优化",featureTitle:"专注所需性能",featureDesc:"帮助管理系统资源并调整 Windows 设置。",
+f1t:"FPS 优化支持",f1d:"减少不必要任务，为游戏优先分配资源。",f2t:"网络优化",f2d:"调整部分网络设置，帮助改善连接稳定性。",f3t:"系统管理",f3d:"在一个简单界面中管理 Windows 调整选项。",f4t:"释放资源",f4d:"游戏前管理合适的后台应用和进程。",f5t:"简单易用",f5d:"界面清晰，操作简单。",f6t:"适用于 Windows",f6d:"面向不同硬件配置的 Windows 电脑。",
+stepsKicker:"轻松开始",stepsTitle:"三步提升游戏体验",stepsDesc:"按照以下步骤开始使用 TTC PC OPTIMIZER。",
+s1t:"下载软件",s1d:"访问官方发布页面并下载最新版本。",s2t:"安装并打开",s2d:"按照安装说明完成安装并启动应用。",s3t:"选择优化项目",s3d:"阅读每个选项说明，只启用适合电脑的设置。",downloadAfterSteps:"↓ 立即下载",
+gamesKicker:"游戏与安卓模拟器",gamesTitle:"热门游戏和安卓模拟器",gamesDesc:"面向 PC 游戏以及通过模拟器运行的安卓游戏。",
+ctaTitle:"准备好提升电脑体验了吗？",ctaDesc:"下载 TTC PC OPTIMIZER，探索 Windows 优化工具。",ctaButton:"↓ 下载 TTC PC OPTIMIZER",footerNote:"实际效果取决于电脑配置、游戏和网络环境。"
+},
+ja:{
+navHome:"ホーム",navFeatures:"機能",navSteps:"ガイド",navGames:"ゲーム・エミュレーター",
+eyebrow:"PC最適化ソリューション",heroTitle1:"PCの性能を解き放つ",heroTitle2:"あらゆるゲームを楽しもう",
+heroDesc:"TTC PC OPTIMIZERでリソースを解放し、システム負荷を軽減します。",
+benefit1:"FPS最適化をサポートし、ゲームの安定性向上を目指します。",benefit2:"ネットワーク設定を調整し、低く安定したPingを目指します。",benefit3:"不要なバックグラウンドタスクを減らします。",
+downloadFree:"↓ 無料ダウンロード",explore:"▶ 機能を見る",windowsNote:"⊞ Windows PC向け",
+featureKicker:"スマート最適化",featureTitle:"必要なパフォーマンスに集中",featureDesc:"リソース管理とWindows設定の調整をサポートします。",
+f1t:"FPS最適化サポート",f1d:"不要なタスクを減らし、ゲームにリソースを優先します。",f2t:"ネットワーク最適化",f2d:"一部のネットワーク設定を調整します。",f3t:"システム管理",f3d:"Windowsの調整項目を使いやすい画面に集約。",f4t:"リソース解放",f4d:"ゲーム前にバックグラウンドアプリを管理します。",f5t:"簡単操作",f5d:"分かりやすいレイアウトと操作。",f6t:"Windows向け",f6d:"さまざまな構成のWindows PCを対象に設計。",
+stepsKicker:"簡単スタート",stepsTitle:"3ステップでゲーム体験を向上",stepsDesc:"次の手順でTTC PC OPTIMIZERを使い始めましょう。",
+s1t:"ソフトをダウンロード",s1d:"公式ページから最新版を入手。",s2t:"インストールして起動",s2d:"手順に従ってインストールし、アプリを起動。",s3t:"最適化を選択",s3d:"PCに合う設定だけを有効にします。",downloadAfterSteps:"↓ 今すぐダウンロード",
+gamesKicker:"ゲーム・Androidエミュレーター",gamesTitle:"人気ゲームとAndroidエミュレーター",gamesDesc:"PCゲームやエミュレーター上のAndroidゲーム向け。",
+ctaTitle:"PC体験を向上させましょう",ctaDesc:"TTC PC OPTIMIZERをダウンロードしてください。",ctaButton:"↓ TTC PC OPTIMIZERをダウンロード",footerNote:"効果はPC構成、ゲーム、ネットワーク環境によって異なります。"
+},
+ko:{
+navHome:"홈",navFeatures:"기능",navSteps:"가이드",navGames:"게임 및 에뮬레이터",
+eyebrow:"PC 최적화 솔루션",heroTitle1:"PC 성능을 끌어올리세요",heroTitle2:"모든 게임을 즐기세요",
+heroDesc:"TTC PC OPTIMIZER로 리소스를 확보하고 시스템 부담을 줄이세요.",
+benefit1:"FPS 최적화를 지원하고 게임 안정성 향상을 돕습니다.",benefit2:"더 낮고 안정적인 핑을 목표로 네트워크를 조정합니다.",benefit3:"불필요한 백그라운드 작업을 줄입니다.",
+downloadFree:"↓ 무료 다운로드",explore:"▶ 기능 살펴보기",windowsNote:"⊞ Windows PC용",
+featureKicker:"스마트 최적화",featureTitle:"필요한 성능에 집중",featureDesc:"리소스 관리와 Windows 설정 조정을 돕는 도구입니다.",
+f1t:"FPS 최적화 지원",f1d:"불필요한 작업을 줄여 게임에 리소스를 우선 배정합니다.",f2t:"네트워크 최적화",f2d:"일부 네트워크 설정을 조정합니다.",f3t:"시스템 관리",f3d:"Windows 조정 옵션을 하나의 쉬운 인터페이스에 모았습니다.",f4t:"리소스 확보",f4d:"게임 전 백그라운드 앱을 관리합니다.",f5t:"쉬운 사용",f5d:"직관적인 구성과 간단한 조작.",f6t:"Windows용",f6d:"다양한 Windows PC를 대상으로 합니다.",
+stepsKicker:"간편 시작",stepsTitle:"3단계로 게임 경험 향상",stepsDesc:"다음 단계에 따라 TTC PC OPTIMIZER를 시작하세요.",
+s1t:"프로그램 다운로드",s1d:"공식 페이지에서 최신 버전을 받으세요.",s2t:"설치 및 실행",s2d:"설치 안내에 따라 설치한 후 앱을 실행하세요.",s3t:"최적화 선택",s3d:"PC에 적합한 설정만 활성화하세요.",downloadAfterSteps:"↓ 지금 다운로드",
+gamesKicker:"게임 및 Android 에뮬레이터",gamesTitle:"인기 게임 및 Android 에뮬레이터",gamesDesc:"PC 게임과 에뮬레이터에서 실행되는 Android 게임을 위한 도구입니다.",
+ctaTitle:"PC 경험을 향상할 준비가 되셨나요?",ctaDesc:"TTC PC OPTIMIZER를 다운로드하세요.",ctaButton:"↓ TTC PC OPTIMIZER 다운로드",footerNote:"성능은 PC 사양, 게임 및 네트워크 환경에 따라 달라집니다."
+},
+th:{
+navHome:"หน้าแรก",navFeatures:"คุณสมบัติ",navSteps:"คู่มือ",navGames:"เกมและอีมูเลเตอร์",
+eyebrow:"โซลูชันปรับแต่งพีซี",heroTitle1:"ปลดล็อกประสิทธิภาพพีซี",heroTitle2:"สนุกกับทุกเกม",
+heroDesc:"เพิ่มทรัพยากร ลดภาระระบบด้วย TTC PC OPTIMIZER",
+benefit1:"รองรับการปรับแต่ง FPS เพื่อช่วยเพิ่มความเสถียร",benefit2:"ปรับเครือข่ายเพื่อมุ่งสู่ Ping ที่ต่ำและเสถียรขึ้น",benefit3:"ลดงานเบื้องหลังที่ไม่จำเป็น",
+downloadFree:"↓ ดาวน์โหลดฟรี",explore:"▶ ดูคุณสมบัติ",windowsNote:"⊞ สำหรับพีซี Windows",
+featureKicker:"ปรับแต่งอัจฉริยะ",featureTitle:"เน้นประสิทธิภาพที่คุณต้องการ",featureDesc:"เครื่องมือช่วยจัดการทรัพยากรและปรับแต่ง Windows",
+f1t:"รองรับการปรับ FPS",f1d:"ลดงานที่ไม่จำเป็นเพื่อจัดสรรทรัพยากรให้เกม",f2t:"ปรับเครือข่าย",f2d:"ปรับการตั้งค่าเครือข่ายบางส่วน",f3t:"จัดการระบบ",f3d:"รวมตัวเลือกปรับแต่ง Windows ไว้ในที่เดียว",f4t:"คืนทรัพยากร",f4d:"จัดการแอปเบื้องหลังก่อนเล่นเกม",f5t:"ใช้งานง่าย",f5d:"เลย์เอาต์ชัดเจนและควบคุมง่าย",f6t:"สำหรับ Windows",f6d:"ออกแบบสำหรับพีซี Windows",
+stepsKicker:"เริ่มต้นง่ายๆ",stepsTitle:"ยกระดับการเล่นเกมใน 3 ขั้นตอน",stepsDesc:"ทำตามขั้นตอนเพื่อเริ่มใช้ TTC PC OPTIMIZER",
+s1t:"ดาวน์โหลด",s1d:"ดาวน์โหลดเวอร์ชันล่าสุดจากหน้าอย่างเป็นทางการ",s2t:"ติดตั้งและเปิด",s2d:"ทำตามคำแนะนำการติดตั้งแล้วเปิดแอป",s3t:"เลือกการปรับแต่ง",s3d:"เปิดเฉพาะการตั้งค่าที่เหมาะกับพีซี",downloadAfterSteps:"↓ ดาวน์โหลดเลย",
+gamesKicker:"เกมและ Android Emulator",gamesTitle:"เกมและอีมูเลเตอร์ Android ยอดนิยม",gamesDesc:"สำหรับเกมพีซีและเกม Android ที่เล่นผ่านอีมูเลเตอร์",
+ctaTitle:"พร้อมยกระดับประสบการณ์พีซีหรือยัง?",ctaDesc:"ดาวน์โหลด TTC PC OPTIMIZER",ctaButton:"↓ ดาวน์โหลด TTC PC OPTIMIZER",footerNote:"ผลลัพธ์ขึ้นอยู่กับสเปกพีซี เกม และสภาพเครือข่ายจริง"
+},
+fr:{
+navHome:"Accueil",navFeatures:"Fonctionnalités",navSteps:"Guide",navGames:"Jeux et émulateurs",
+eyebrow:"SOLUTION D'OPTIMISATION PC",heroTitle1:"LIBÉREZ LA PUISSANCE DU PC",heroTitle2:"PROFITEZ DE CHAQUE JEU",
+heroDesc:"Libérez des ressources, réduisez la charge système avec TTC PC OPTIMIZER.",
+benefit1:"Aide à optimiser les FPS et la stabilité en jeu.",benefit2:"Réglages réseau visant un ping plus faible et stable.",benefit3:"Réduisez les tâches inutiles en arrière-plan.",
+downloadFree:"↓ TÉLÉCHARGER GRATUITEMENT",explore:"▶ DÉCOUVRIR",windowsNote:"⊞ Pour PC Windows",
+featureKicker:"OPTIMISATION INTELLIGENTE",featureTitle:"Les performances dont vous avez besoin",featureDesc:"Des outils pour gérer les ressources et ajuster Windows.",
+f1t:"Optimisation FPS",f1d:"Réduisez les tâches inutiles pour privilégier les jeux.",f2t:"Optimisation réseau",f2d:"Ajustez certains paramètres réseau.",f3t:"Gestion du système",f3d:"Options Windows réunies dans une interface simple.",f4t:"Libérer des ressources",f4d:"Gérez les applications en arrière-plan.",f5t:"Facile à utiliser",f5d:"Une interface claire et simple.",f6t:"Pour Windows",f6d:"Conçu pour différents PC Windows.",
+stepsKicker:"DÉMARRAGE SIMPLE",stepsTitle:"Améliorez votre expérience en 3 étapes",stepsDesc:"Suivez ces étapes pour utiliser TTC PC OPTIMIZER.",
+s1t:"Télécharger",s1d:"Téléchargez la dernière version officielle.",s2t:"Installer et ouvrir",s2d:"Suivez les instructions puis lancez l'application.",s3t:"Choisir les optimisations",s3d:"Activez les réglages adaptés à votre PC.",downloadAfterSteps:"↓ TÉLÉCHARGER",
+gamesKicker:"JEUX ET ÉMULATEURS ANDROID",gamesTitle:"Jeux et émulateurs Android populaires",gamesDesc:"Pour les jeux PC et Android via émulateur.",
+ctaTitle:"Prêt à améliorer votre PC ?",ctaDesc:"Téléchargez TTC PC OPTIMIZER.",ctaButton:"↓ TÉLÉCHARGER TTC PC OPTIMIZER",footerNote:"Les résultats dépendent du PC, du jeu et du réseau."
+},
+de:{
+navHome:"Startseite",navFeatures:"Funktionen",navSteps:"Anleitung",navGames:"Spiele & Emulatoren",
+eyebrow:"PC-OPTIMIERUNG",heroTitle1:"ENTFESSELE DEINE PC-LEISTUNG",heroTitle2:"ERLEBE JEDES SPIEL",
+heroDesc:"Gib Ressourcen frei und reduziere die Systemlast mit TTC PC OPTIMIZER.",
+benefit1:"Unterstützt FPS-Optimierung und stabileres Spielen.",benefit2:"Netzwerkoptimierung für einen niedrigeren, stabileren Ping.",benefit3:"Weniger unnötige Hintergrundaufgaben.",
+downloadFree:"↓ KOSTENLOS HERUNTERLADEN",explore:"▶ FUNKTIONEN ENTDECKEN",windowsNote:"⊞ Für Windows-PCs",
+featureKicker:"SMARTE OPTIMIERUNG",featureTitle:"Die Leistung, die du brauchst",featureDesc:"Werkzeuge zur Ressourcenverwaltung und Anpassung von Windows.",
+f1t:"FPS-Optimierung",f1d:"Unnötige Aufgaben reduzieren und Spiele priorisieren.",f2t:"Netzwerkoptimierung",f2d:"Ausgewählte Netzwerkeinstellungen anpassen.",f3t:"Systemverwaltung",f3d:"Windows-Optionen in einer einfachen Oberfläche.",f4t:"Ressourcen freigeben",f4d:"Hintergrund-Apps vor dem Spielen verwalten.",f5t:"Einfach zu bedienen",f5d:"Übersichtliches Layout und einfache Bedienung.",f6t:"Für Windows",f6d:"Für Windows-PCs mit verschiedenen Konfigurationen.",
+stepsKicker:"EINFACH STARTEN",stepsTitle:"In 3 Schritten zu einem besseren Spielerlebnis",stepsDesc:"Folge diesen Schritten, um TTC PC OPTIMIZER zu verwenden.",
+s1t:"Herunterladen",s1d:"Lade die neueste Version von der offiziellen Seite herunter.",s2t:"Installieren und öffnen",s2d:"Folge der Anleitung und starte die App.",s3t:"Optimierungen auswählen",s3d:"Aktiviere nur passende Einstellungen.",downloadAfterSteps:"↓ JETZT HERUNTERLADEN",
+gamesKicker:"SPIELE & ANDROID-EMULATOREN",gamesTitle:"Beliebte Spiele und Android-Emulatoren",gamesDesc:"Für PC-Spiele und Android-Spiele über Emulatoren.",
+ctaTitle:"Bereit für ein besseres PC-Erlebnis?",ctaDesc:"Lade TTC PC OPTIMIZER herunter.",ctaButton:"↓ TTC PC OPTIMIZER HERUNTERLADEN",footerNote:"Die Leistung hängt von PC, Spiel und Netzwerkbedingungen ab."
+},
+es:{
+navHome:"Inicio",navFeatures:"Funciones",navSteps:"Guía",navGames:"Juegos y emuladores",
+eyebrow:"OPTIMIZACIÓN PARA PC",heroTitle1:"LIBERA LA POTENCIA DE TU PC",heroTitle2:"DISFRUTA CADA JUEGO",
+heroDesc:"Libera recursos y reduce la carga del sistema con TTC PC OPTIMIZER.",
+benefit1:"Ayuda a optimizar FPS y mejorar la estabilidad.",benefit2:"Ajustes de red orientados a un ping más bajo y estable.",benefit3:"Reduce tareas innecesarias en segundo plano.",
+downloadFree:"↓ DESCARGAR GRATIS",explore:"▶ EXPLORAR FUNCIONES",windowsNote:"⊞ Para PC Windows",
+featureKicker:"OPTIMIZACIÓN INTELIGENTE",featureTitle:"Concéntrate en el rendimiento que necesitas",featureDesc:"Herramientas para administrar recursos y ajustar Windows.",
+f1t:"Optimización de FPS",f1d:"Reduce tareas innecesarias para priorizar los juegos.",f2t:"Optimización de red",f2d:"Ajusta algunos parámetros de red.",f3t:"Gestión del sistema",f3d:"Opciones de Windows en una interfaz fácil de usar.",f4t:"Liberar recursos",f4d:"Administra aplicaciones en segundo plano.",f5t:"Fácil de usar",f5d:"Diseño claro y controles sencillos.",f6t:"Para Windows",f6d:"Diseñado para distintos equipos Windows.",
+stepsKicker:"EMPIEZA FÁCILMENTE",stepsTitle:"Mejora tu experiencia en 3 pasos",stepsDesc:"Sigue estos pasos para comenzar a usar TTC PC OPTIMIZER.",
+s1t:"Descargar",s1d:"Descarga la versión más reciente desde la página oficial.",s2t:"Instalar y abrir",s2d:"Sigue las instrucciones e inicia la aplicación.",s3t:"Elegir optimizaciones",s3d:"Activa solo los ajustes adecuados para tu PC.",downloadAfterSteps:"↓ DESCARGAR AHORA",
+gamesKicker:"JUEGOS Y EMULADORES ANDROID",gamesTitle:"Juegos y emuladores Android populares",gamesDesc:"Para juegos de PC y Android mediante emuladores.",
+ctaTitle:"¿Listo para mejorar tu PC?",ctaDesc:"Descarga TTC PC OPTIMIZER.",ctaButton:"↓ DESCARGAR TTC PC OPTIMIZER",footerNote:"El rendimiento depende del PC, el juego y la red."
+},
+ru:{
+navHome:"Главная",navFeatures:"Функции",navSteps:"Руководство",navGames:"Игры и эмуляторы",
+eyebrow:"ОПТИМИЗАЦИЯ ПК",heroTitle1:"РАСКРОЙТЕ МОЩЬ ПК",heroTitle2:"ИГРАЙТЕ В ЛЮБЫЕ ИГРЫ",
+heroDesc:"Освободите ресурсы и снизьте нагрузку на систему с TTC PC OPTIMIZER.",
+benefit1:"Поддержка оптимизации FPS и стабильности в играх.",benefit2:"Настройка сети для более низкого и стабильного пинга.",benefit3:"Сокращение ненужных фоновых задач.",
+downloadFree:"↓ СКАЧАТЬ БЕСПЛАТНО",explore:"▶ ВОЗМОЖНОСТИ",windowsNote:"⊞ Для ПК с Windows",
+featureKicker:"УМНАЯ ОПТИМИЗАЦИЯ",featureTitle:"Нужная производительность",featureDesc:"Инструменты для управления ресурсами и настройки Windows.",
+f1t:"Оптимизация FPS",f1d:"Сокращайте ненужные задачи.",f2t:"Оптимизация сети",f2d:"Настройка отдельных параметров сети.",f3t:"Управление системой",f3d:"Настройки Windows в удобном интерфейсе.",f4t:"Освобождение ресурсов",f4d:"Управляйте фоновыми приложениями.",f5t:"Простота использования",f5d:"Понятный интерфейс и простое управление.",f6t:"Для Windows",f6d:"Для ПК с Windows и разными конфигурациями.",
+stepsKicker:"ПРОСТОЙ СТАРТ",stepsTitle:"Улучшите игровой опыт за 3 шага",stepsDesc:"Следуйте инструкциям, чтобы начать пользоваться TTC PC OPTIMIZER.",
+s1t:"Скачать программу",s1d:"Скачайте последнюю версию с официальной страницы.",s2t:"Установить и открыть",s2d:"Следуйте инструкциям установки и запустите приложение.",s3t:"Выбрать оптимизацию",s3d:"Включайте только подходящие настройки.",downloadAfterSteps:"↓ СКАЧАТЬ СЕЙЧАС",
+gamesKicker:"ИГРЫ И ANDROID-ЭМУЛЯТОРЫ",gamesTitle:"Популярные игры и Android-эмуляторы",gamesDesc:"Для компьютерных игр и Android-игр через эмуляторы.",
+ctaTitle:"Готовы улучшить работу ПК?",ctaDesc:"Скачайте TTC PC OPTIMIZER.",ctaButton:"↓ СКАЧАТЬ TTC PC OPTIMIZER",footerNote:"Результат зависит от ПК, игры и условий сети."
+}
 };
 
-const languageSelect = document.getElementById("languageSelect");
-
-function setLanguage(lang) {
-  const dictionary = translations[lang] || translations.vi;
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    if (dictionary[key]) element.textContent = dictionary[key];
+const languageSelect=document.getElementById("languageSelect");
+function setLanguage(lang){
+  const dictionary=translations[lang]||translations.vi;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.dataset.i18n;
+    if(dictionary[key]) el.textContent=dictionary[key];
   });
-
-  localStorage.setItem("ttc-language", lang);
+  try{localStorage.setItem("ttc-language",lang)}catch(e){}
 }
+let saved="vi";
+try{saved=localStorage.getItem("ttc-language")||"vi"}catch(e){}
+if(!translations[saved]) saved="vi";
+languageSelect.value=saved;
+setLanguage(saved);
+languageSelect.addEventListener("change",e=>setLanguage(e.target.value));
 
-languageSelect.addEventListener("change", event => {
-  setLanguage(event.target.value);
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+menuToggle.addEventListener("click",()=>{
+  const opened=mainNav.classList.toggle("open");
+  menuToggle.textContent=opened?"✕":"☰";
 });
-
-const savedLanguage = localStorage.getItem("ttc-language") || "vi";
-languageSelect.value = savedLanguage;
-setLanguage(savedLanguage);
-
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-
-menuButton.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
-});
+mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+  mainNav.classList.remove("open");
+  menuToggle.textContent="☰";
+}));
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
-
 </body>
 </html>
