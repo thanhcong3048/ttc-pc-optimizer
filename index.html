@@ -13,6 +13,176 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+  /* ===== TTC HERO GAMING BACKGROUND ===== */
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #050914 !important;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 9, 22, 0.98) 0%,
+            rgba(4, 9, 22, 0.88) 38%,
+            rgba(4, 9, 22, 0.18) 75%,
+            rgba(4, 9, 22, 0.10) 100%
+        ),
+        url("./assets/ttc-gaming-hero.png") center right / cover no-repeat;
+    opacity: 0.98;
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ánh sáng xanh tím phía dưới banner */
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #168cff, #a855f7, transparent);
+    box-shadow: 0 0 18px #387bff;
+    pointer-events: none;
+}
+
+/* ===== TICKER BẠC ÁNH KIM ===== */
+.ticker {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    padding: 17px 0;
+    background: linear-gradient(180deg, #080e1b, #101827, #080e1b);
+    border-top: 1px solid rgba(135, 160, 195, 0.25);
+    border-bottom: 1px solid rgba(135, 160, 195, 0.25);
+}
+
+.ticker::before,
+.ticker::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    pointer-events: none;
+}
+
+.ticker::before {
+    left: 0;
+    background: linear-gradient(90deg, #080e1b, transparent);
+}
+
+.ticker::after {
+    right: 0;
+    background: linear-gradient(270deg, #080e1b, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: ttcTicker 42s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 42px;
+    padding-right: 42px;
+}
+
+.ticker-item {
+    position: relative;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #c4ccd8;
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dce2ec 25%,
+        #929eaf 52%,
+        #f2f5fa 75%,
+        #9ca8b8 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(190, 205, 230, 0.25));
+    transition: filter 0.3s ease;
+}
+
+.ticker-item:hover {
+    filter: drop-shadow(0 0 8px rgba(210, 225, 255, 0.8));
+}
+
+.ticker-item::after {
+    content: "✦";
+    margin-left: 42px;
+    color: #8293ad;
+    -webkit-text-fill-color: #8293ad;
+    font-size: 11px;
+}
+
+@keyframes ttcTicker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+    .hero::before {
+        background-position: 62% center;
+        opacity: 0.55;
+    }
+
+    .hero::before {
+        background-image:
+            linear-gradient(90deg, rgba(4,9,22,.95), rgba(4,9,22,.65)),
+            url("./assets/ttc-gaming-hero.png");
+        background-size: cover;
+    }
+
+    .ticker {
+        padding: 13px 0;
+    }
+
+    .ticker-item {
+        font-size: 12px;
+    }
+
+    .ticker-group {
+        gap: 25px;
+        padding-right: 25px;
+    }
+
+    .ticker-item::after {
+        margin-left: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+    }
+}
 :root {
   --bg:#060b14;
   --panel:#0c1524;
@@ -554,37 +724,46 @@ footer {
 </section>
 
 <!-- DẢI GAME CHẠY NGANG -->
-<div class="ticker-section">
-  <div class="ticker-title" data-i18n="tickerTitle">THẾ GIỚI GAME CỦA BẠN</div>
-  <div class="ticker">
+<section class="ticker">
     <div class="ticker-track">
-      <div class="ticker-group">
-        <div class="ticker-item"><span>◆</span>PUBG</div>
-        <div class="ticker-item"><span>◆</span>VALORANT</div>
-        <div class="ticker-item"><span>◆</span>FORTNITE</div>
-        <div class="ticker-item"><span>◆</span>ROBLOX</div>
-        <div class="ticker-item"><span>◆</span>APEX LEGENDS</div>
-        <div class="ticker-item"><span>◆</span>DELTA FORCE</div>
-        <div class="ticker-item"><span>◆</span>CALL OF DUTY</div>
-        <div class="ticker-item"><span>◆</span>MARVEL RIVALS</div>
-        <div class="ticker-item"><span>◆</span>FRAGPUNK</div>
-        <div class="ticker-item"><span>◆</span>RAINBOW SIX SIEGE</div>
-      </div>
-      <div class="ticker-group" aria-hidden="true">
-        <div class="ticker-item"><span>◆</span>PUBG</div>
-        <div class="ticker-item"><span>◆</span>VALORANT</div>
-        <div class="ticker-item"><span>◆</span>FORTNITE</div>
-        <div class="ticker-item"><span>◆</span>ROBLOX</div>
-        <div class="ticker-item"><span>◆</span>APEX LEGENDS</div>
-        <div class="ticker-item"><span>◆</span>DELTA FORCE</div>
-        <div class="ticker-item"><span>◆</span>CALL OF DUTY</div>
-        <div class="ticker-item"><span>◆</span>MARVEL RIVALS</div>
-        <div class="ticker-item"><span>◆</span>FRAGPUNK</div>
-        <div class="ticker-item"><span>◆</span>RAINBOW SIX SIEGE</div>
-      </div>
+
+        <div class="ticker-group">
+            <span class="ticker-item">PUBG</span>
+            <span class="ticker-item">VALORANT</span>
+            <span class="ticker-item">FORTNITE</span>
+            <span class="ticker-item">ROBLOX</span>
+            <span class="ticker-item">DELTA FORCE</span>
+            <span class="ticker-item">CALL OF DUTY</span>
+            <span class="ticker-item">RAINBOW SIX SIEGE</span>
+            <span class="ticker-item">MARVEL RIVALS</span>
+            <span class="ticker-item">LDPLAYER</span>
+            <span class="ticker-item">BLUESTACKS</span>
+            <span class="ticker-item">GAMELOOP</span>
+            <span class="ticker-item">NOXPLAYER</span>
+            <span class="ticker-item">MUMU PLAYER</span>
+            <span class="ticker-item">MEMU PLAY</span>
+        </div>
+
+        <!-- Lặp lại để chạy liên tục -->
+        <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item">PUBG</span>
+            <span class="ticker-item">VALORANT</span>
+            <span class="ticker-item">FORTNITE</span>
+            <span class="ticker-item">ROBLOX</span>
+            <span class="ticker-item">DELTA FORCE</span>
+            <span class="ticker-item">CALL OF DUTY</span>
+            <span class="ticker-item">RAINBOW SIX SIEGE</span>
+            <span class="ticker-item">MARVEL RIVALS</span>
+            <span class="ticker-item">LDPLAYER</span>
+            <span class="ticker-item">BLUESTACKS</span>
+            <span class="ticker-item">GAMELOOP</span>
+            <span class="ticker-item">NOXPLAYER</span>
+            <span class="ticker-item">MUMU PLAYER</span>
+            <span class="ticker-item">MEMU PLAY</span>
+        </div>
+
     </div>
-  </div>
-</div>
+</section>
 
 <!-- TÍNH NĂNG -->
 <section class="content-section" id="features">
