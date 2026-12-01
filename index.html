@@ -567,7 +567,14 @@ footer{
 .reference-hero{position:relative;width:100%;line-height:0;background:#020916;overflow:hidden}
 .reference-hero>img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
 .reference-hotspot{position:absolute;display:block;z-index:5;background:transparent;border:0;outline-offset:3px}
-.reference-hotspot:focus-visible{outline:2px solid #fff}
+.reference-hotspot {
+    position: absolute;
+    z-index: 20;
+    display: block;
+    cursor: pointer;
+    pointer-events: auto;
+    background: transparent;
+}
 .hot-home{left:31.7%;top:1.5%;width:8.2%;height:6.1%}
 .hot-features{left:41.0%;top:1.5%;width:8.5%;height:6.1%}
 .hot-guide{left:49.7%;top:1.5%;width:8.3%;height:6.1%}
